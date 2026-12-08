@@ -81,3 +81,6 @@ patterns:
   - find: '[\u0966-\u096F]'
     level: hint
     note: Write Western digits (0-9), not Devanagari digits.
+  - find: '(?<![\p{L}\p{M}])साफ(?![\p{L}\p{M}])'
+    level: hint
+    note: Clear takes the nukta ("साफ़"). Core has 4 "साफ़" and 1 "साफ".
