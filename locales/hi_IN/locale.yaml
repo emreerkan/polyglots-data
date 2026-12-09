@@ -1,4 +1,7 @@
 locale: hi_IN
-maintainers: []
+maintainers:
+  - wporg: ekamran
+    github: ekamran
+    role: Locale Manager
 rules:
   status: draft
