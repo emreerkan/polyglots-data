@@ -1,9 +1,11 @@
 # polyglots rules for hi_IN
 #
-# Draft: taken from the hi_IN glossary on translate.wordpress.org and from
-# what approved WordPress core translations already do. Not yet confirmed by
-# the hi_IN locale team. hi_IN has no published style guide, only the
-# glossary.
+# Draft: taken from the hi_IN glossary on translate.wordpress.org, the hi_IN
+# style guide and what approved WordPress core translations already do.
+#
+# Style guide: https://hi.wordpress.org/team/handbook/style-guide/
+# Its version for agents:
+# https://hi.wordpress.org/team/files/2026/12/wp-hindi-style-agents.txt
 #
 # Counts are from the approved translations of wp/dev and wp/dev/admin,
 # 8,817 strings including plural forms, exported on 2026-10-19.
@@ -14,7 +16,7 @@ schema: 2
 
 formality: formal
 
-register: '- Address the reader as "आप", never "तुम" or "तू". Keep it polite and plain: buttons and instructions use the imperative form that ends in "-एँ" or "-ए", such as "सहेजें" and "चुनें", not "करिए" or "कीजिए".'
+register: '- Address the reader as "आप", never "तुम" or "तू". Keep it polite and plain: buttons and instructions use the imperative form that ends in "-एँ" or "-ए", such as "सेव करें" and "चुनें", not "करिए" or "कीजिए".'
 
 guidance: |
   The hi_IN glossary is the team's reference; use its terms.
@@ -39,14 +41,11 @@ mistakes:
     right: चित्र
     note: The glossary writes image as "चित्र". Core still has 207 "छवि" and 76 "चित्र".
   - wrong: अनुलग्नक
-    right: संलग्न
-    note: The glossary writes attachment as "संलग्न". Core has 28 "संलग्न" and 13 "अनुलग्नक".
-  - wrong: पैरेंट
-    right: पेरेंट
-    note: The glossary writes parent as "पेरेंट". Core has 11 "पेरेंट" and 9 "पैरेंट".
+    right: अटैचमेंट
+    note: The glossary writes attachment as "अटैचमेंट". Core has 11 "अटैचमेंट" and 13 "अनुलग्नक".
   - wrong: अभिभावक
-    right: पेरेंट
-    note: The glossary writes parent as "पेरेंट", for parent pages and items. Core has 11 "पेरेंट" and 1 "अभिभावक".
+    right: पैरेंट
+    note: The glossary writes parent as "पैरेंट", for parent pages and items. Core has 9 "पैरेंट" and 1 "अभिभावक".
   - wrong: फाइल
     right: फ़ाइल
     note: File takes the nukta. Core has 202 "फ़ाइल" and 70 "फाइल".
@@ -78,6 +77,12 @@ patterns:
     level: hint
     when: { source: ':' }
     note: This looks like the visarga ("ः") typed for a colon. Use a colon (:), which screen readers and search treat as punctuation.
+  - find: '(?<![\p{L}\p{M}])पेरेंट'
+    level: hint
+    note: The glossary writes parent as "पैरेंट". Core has 9 "पैरेंट" and 11 "पेरेंट".
+  - find: '(?<![\p{L}\p{M}])संलग्न'
+    level: hint
+    note: The glossary writes attachment as "अटैचमेंट" and lists "संलग्न" to avoid. Core has 11 "अटैचमेंट" and 26 words that start with "संलग्न".
   - find: '[\u0966-\u096F]'
     level: hint
     note: Write Western digits (0-9), not Devanagari digits.
