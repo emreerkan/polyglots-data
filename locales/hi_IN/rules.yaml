@@ -80,6 +80,43 @@ mistakes:
     right: चिह्न
     note: The standard spelling is "चिह्न". Core has 23 "चिह्न" and none of "चिन्ह".
 
+  # From the hi_IN team's style guide for agents (2026-12-12), §3 and §5.
+  # Counts are from wp/dev and wp/dev/admin, 10,860 strings, exported on
+  # 2026-12-13.
+  - wrong: साईट
+    right: साइट
+    note: The standard spelling is "साइट". Core has 575 "साइट" and 8 "साईट".
+  - wrong: टिपण्णी
+    right: टिप्पणी
+    note: The standard spelling is "टिप्पणी". Core has 217 "टिप्पणी" and 2 "टिपण्णी".
+  - wrong: द्धारा
+    right: द्वारा
+    note: The standard spelling is "द्वारा". Core has 171 "द्वारा" and 5 "द्धारा".
+  - wrong: स्थति
+    right: स्थिति
+    note: The standard spelling is "स्थिति". Core has 78 "स्थिति" and none of "स्थति".
+  - wrong: मुफ्त
+    right: मुफ़्त
+    note: Free takes the nukta. Core has 1 "मुफ़्त" and none of "मुफ्त".
+  - wrong: इमेज
+    right: चित्र
+    note: The style guide writes image as "चित्र" in every project, never "इमेज" or "छवि". Core has 9 "इमेज".
+  - wrong: एआई
+    right: AI
+    note: The style guide keeps AI in Latin letters. Core has none of "एआई".
+  - wrong: गयी
+    right: गई
+    note: Use the modern standard ending "गई". Core has 126 "गई" and 10 "गयी".
+  - wrong: गये
+    right: गए
+    note: Use the modern standard ending "गए". Core has 191 "गए" and 7 "गये".
+  - wrong: नयी
+    right: नई
+    note: Use the modern standard ending "नई". Core has 43 "नई" and 4 "नयी".
+  - wrong: दिखायी
+    right: दिखाई
+    note: Use the modern standard ending "दिखाई". Core has 48 "दिखाई" and none of "दिखायी".
+
 patterns:
   - find: '[\u0900-\u097F]\.\s*$'
     level: hint
@@ -104,3 +141,27 @@ patterns:
   - find: '(?<![\p{L}\p{M}])साफ(?![\p{L}\p{M}])'
     level: hint
     note: Clear takes the nukta ("साफ़"). Core has 4 "साफ़" and 1 "साफ".
+
+  # Style guide for agents §2: buttons and instructions end in "-एँ", as
+  # "सेव करें", never "सेव करे". A hint, because "करे" can be correct inside a
+  # sentence. Core: 84 strings end with "करे" and 547 with "करें".
+  - find: 'करे\s*$'
+    level: hint
+    note: A button or instruction ends with "करें", as "सेव करें", not "करे".
+  # Style guide for agents §3: Tool is "टूल", Tools "टूल्स", toolbar
+  # "टूलबार", never "औजार" or "उपकरण". "उपकरण" is right for a device, so the
+  # hint needs "tool" in the source. Core: 6 with "tool" in the source and 3
+  # devices without.
+  - find: 'उपकरण'
+    level: hint
+    when: { source: 'tool' }
+    note: The style guide writes Tool as "टूल", Tools as "टूल्स" and toolbar as "टूलबार", never "उपकरण".
+  - find: 'औजार'
+    level: hint
+    note: The style guide writes Tool as "टूल" and Tools as "टूल्स", never "औजार". Core has 1 "औजार".
+  # Style guide for agents §3: Locale is "लोकेल", never "स्थान" (location).
+  # Core: 2, both for "locale".
+  - find: 'स्थान'
+    level: hint
+    when: { source: 'locale' }
+    note: The style guide writes locale as "लोकेल". "स्थान" means location.
