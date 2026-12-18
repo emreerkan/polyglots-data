@@ -17,7 +17,7 @@ schema: 3
 
 formality: formal
 
-register: '- Address the reader as "आप", never "तुम" or "तू". Keep it polite and plain: buttons and instructions use the imperative form that ends in "-एँ" or "-ए", such as "सेव करें" and "चुनें", not "करिए" or "कीजिए".'
+register: '- Address the reader as "आप", never "तुम" or "तू". Keep it polite and plain: buttons and instructions use the polite imperative, "-एँ" after a vowel or "-ें" after a consonant, such as "हटाएँ", "सेव करें" and "चुनें", not "करिए" or "कीजिए". Without the nasal mark ("हटाए", "करे") it is a different verb form.'
 
 guidance: |
   The hi_IN glossary is the team's reference; use its terms.
