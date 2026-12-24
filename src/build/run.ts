@@ -1,7 +1,7 @@
 import { gzipSync } from 'node:zlib'
 import type { LocaleData, Repo } from '../config/load.js'
 import { manifestSlug, targetLang, type WpLocale, type WpLocales } from '../locales.js'
-import { releaseUrl, type Manifest, type ManifestProject, type RulesEntry, type TmEntry } from '../manifest.js'
+import { releaseUrl, type Manifest, type ManifestProject, type ProjectsEntry, type RulesEntry, type TmEntry } from '../manifest.js'
 import { MIN_PERCENT } from '../check/new-paths.js'
 import { isLongText } from '../paths.js'
 import { poToUnits } from '../po/units.js'
@@ -13,6 +13,7 @@ import type { Unit } from '../types.js'
 import { findSet, parseProjectApi, type SetInfo } from '../wporg/api.js'
 import type { HttpClient } from '../wporg/client.js'
 import { apiUrl, exportUrl } from '../wporg/urls.js'
+import { PROJECTS_SCHEMA, projectsAsset, walkProjects } from '../wporg/projects.js'
 import { needsDownload, type CachedProject } from './cache.js'
 import { decideProject, type Fresh } from './decide.js'
 import { compareUnits, mergeUnits } from './merge.js'
@@ -27,6 +28,8 @@ export interface BuildInput {
   repo: Repo; wp: WpLocales; previous: Previous; rebuild: string[]; force: boolean; accept: Set<string>
   tag: string; toolVersion: string; minPolyglots: string
   rules: Map<string, { bytes: Buffer; check: RulesCheckResult; older?: OlderRules[] }>; now: Date
+  /** Walk translate.wordpress.org for projects.json; otherwise the previous entry is carried forward. */
+  walkProjects?: boolean
 }
 export interface ProjectLog { locale: string; path: string; action: 'cached' | 'downloaded' | 'stale' | 'missing'; units: number; note?: string }
 export interface BuildResult { assets: Map<string, Buffer>; manifest: Manifest; state: State; log: ProjectLog[]; red: string[]; warnings: string[]; publish: boolean; downloads: number; toolVersion: string }
@@ -218,10 +221,47 @@ function rulesEntries(c: Ctx): RulesEntry[] {
   return out
 }
 
+/** A list this much shorter than the previous one is taken for a partial walk. */
+export const PROJECTS_MAX_SHRINK = 0.1
+
+function isProjectsEntry(v: unknown): v is ProjectsEntry {
+  if (typeof v !== 'object' || v === null) return false
+  const e = v as Record<string, unknown>
+  return typeof e.url === 'string' && typeof e.sha512 === 'string' && Number.isInteger(e.bytes) && Number.isInteger(e.count) && e.schema === PROJECTS_SCHEMA
+}
+
+/**
+ * The projects.json entry. Without a walk, or when the walk fails or comes
+ * back much shorter, the previous release's entry stays as it was: its URL
+ * names that release's asset. The same list keeps the previous entry too, so
+ * an unchanged list never makes a release. A failure is a warning, never red:
+ * the TM and rules build does not depend on it.
+ */
+async function projectsEntry(c: Ctx): Promise<ProjectsEntry | undefined> {
+  const raw = c.input.previous.index?.projects
+  const prev = isProjectsEntry(raw) ? raw : undefined
+  if (!c.input.walkProjects) return prev
+  const keep = prev ? 'kept the previous list' : 'no list published'
+  const walk = await walkProjects(c.wporg)
+  if (!walk.ok) {
+    c.warnings.push(`projects.json: walk failed after ${walk.requests} requests (${walk.error}); ${keep}`)
+    return prev
+  }
+  if (prev && walk.projects.length < prev.count * (1 - PROJECTS_MAX_SHRINK)) {
+    c.warnings.push(`projects.json: ${walk.projects.length} projects, more than ${PROJECTS_MAX_SHRINK * 100}% shorter than the previous ${prev.count}; ${keep}`)
+    return prev
+  }
+  const bytes = projectsAsset(walk.projects)
+  const hash = sha512(bytes)
+  if (prev && prev.sha512 === hash) return prev
+  c.assets.set('projects.json', bytes)
+  return { url: releaseUrl(c.input.tag, 'projects.json'), bytes: bytes.length, sha512: hash, schema: PROJECTS_SCHEMA, count: walk.projects.length }
+}
+
 /** Everything that decides "changed": rules URLs always name the new tag, so they are left out. */
 function comparable(m: Manifest | undefined): string {
   if (!m) return ''
-  return JSON.stringify({ tm: m.tm, rules: m.rules.map(({ url: _url, ...rest }) => rest) })
+  return JSON.stringify({ tm: m.tm, rules: m.rules.map(({ url: _url, ...rest }) => rest), projects: m.projects ?? null })
 }
 
 export async function runBuild(input: BuildInput, wporg: HttpClient): Promise<BuildResult> {
@@ -243,7 +283,8 @@ export async function runBuild(input: BuildInput, wporg: HttpClient): Promise<Bu
     if (r.entry) tm.push(r.entry)
     if (r.state) state.locales[l.code] = r.state
   }
-  const manifest: Manifest = { schema: 1, generated: input.now.toISOString(), tm: tm.sort(byLocale), rules: rulesEntries(c).sort(byLocale) }
+  const projects = await projectsEntry(c)
+  const manifest: Manifest = { schema: 1, generated: input.now.toISOString(), tm: tm.sort(byLocale), rules: rulesEntries(c).sort(byLocale), ...(projects ? { projects } : {}) }
   // A damaged previous release means non-rebuilt locales lost their entries: build and report, never publish.
   // Recovery: a forced rebuild of every mapped TM locale carries nothing forward from the damaged release.
   const fullForced = input.force && withTm.every((l) => !input.wp.has(l.code) || rebuild.has(l.code))

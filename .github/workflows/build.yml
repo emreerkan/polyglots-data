@@ -67,6 +67,8 @@ jobs:
           ARGS=(--tag "$TAG")
           if [ -n "${FIRST:-}" ]; then ARGS+=("$FIRST"); fi
           if [ "$EVENT" = "push" ]; then ARGS+=(--changed-from "$BEFORE"); fi
+          # The project list changes a few times a year: walk it on scheduled and manual runs only.
+          if [ "$EVENT" = "schedule" ] || [ "$EVENT" = "workflow_dispatch" ]; then ARGS+=(--projects); fi
           if [ -n "$LOCALES" ]; then ARGS+=(--locale "$LOCALES"); fi
           if [ "$FORCE" = "true" ]; then ARGS+=(--force); fi
           if [ -n "$ACCEPT" ]; then ARGS+=(--accept "$ACCEPT"); fi

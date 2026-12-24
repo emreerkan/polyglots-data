@@ -15,6 +15,11 @@ export function apiUrl(path: string): string {
   return `${BASE}/api/projects/${path}/`
 }
 
+/** The project list's root, which apiUrl() refuses as an empty path. */
+export function rootApiUrl(): string {
+  return `${BASE}/api/projects/`
+}
+
 export function exportUrl(path: string, l: WpLocale): string {
   checked(path)
   return `${BASE}/projects/${path}/${l.slug}/${l.set}/export-translations/?filters%5Bstatus%5D=current&format=po`

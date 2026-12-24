@@ -43,6 +43,7 @@ locale still get updates. Each release holds:
 | `<locale>.tmx.gz` | The locale's TM |
 | `<locale>.rules.yaml` | The locale's rules file |
 | `<locale>.rules.schema<N>.yaml` | The same rules at an older schema, for polyglots releases that cannot read the newest (generated) |
+| `projects.json` | Every translate.wordpress.org project outside plugins and themes (path, name, parent, translatable, active), for project search in polyglots. Walked on scheduled and manual builds; an unchanged list stays in the release that first had it |
 | `state.json`, `<locale>.units.json.gz` | The build cache (see below); not for clients |
 
 ## Locales

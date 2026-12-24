@@ -36,6 +36,8 @@ export function renderReport(r: ReportData, tag: string, mode: 'full' | 'short' 
     for (const p of r.log) lines.push(`| ${esc(p.locale)} | ${esc(p.path)} | ${p.action} | ${p.units} | ${esc(p.note ?? '')} |`)
     lines.push('')
   }
+  const pj = r.manifest.projects
+  if (pj) lines.push('## Project list', '', `projects.json: ${pj.count} projects, ${esc(pj.url.split('/').slice(-2, -1)[0] ?? '')}.`, '')
   lines.push('## Rules', '', ...r.manifest.rules.map((e) => `- ${esc(e.locale)}: schema ${e.schema}, ${esc(e.status)}`), '')
   return lines.join('\n')
 }

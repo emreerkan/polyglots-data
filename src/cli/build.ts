@@ -20,6 +20,8 @@ const { values } = parseArgs({
     locale: { type: 'string', multiple: true }, 'changed-from': { type: 'string' }, force: { type: 'boolean', default: false },
     accept: { type: 'string', multiple: true }, tag: { type: 'string' }, out: { type: 'string', default: 'dist' },
     'previous-base': { type: 'string', default: LATEST }, 'first-run': { type: 'boolean', default: false },
+    // Walk translate.wordpress.org for projects.json (scheduled and manual runs only).
+    projects: { type: 'boolean', default: false },
   },
 })
 if (!values.tag || !/^data-\d{8}-\d{6}$/.test(values.tag)) throw new Error('--tag data-YYYYMMDD-HHMMSS is required')
@@ -65,7 +67,7 @@ const github = createClient({ host: 'github.com', delayMs: 0, timeoutMs: 120_000
 const previous = await loadPrevious(github, { firstRun: values['first-run'] ?? false, base: values['previous-base'] })
 const result = await runBuild({
   repo, wp, previous, rebuild, force: values.force ?? false, accept: new Set(accept),
-  tag: values.tag, toolVersion, minPolyglots, rules, now: new Date(),
+  tag: values.tag, toolVersion, minPolyglots, rules, now: new Date(), walkProjects: values.projects ?? false,
 }, createClient())
 
 rmSync(out, { recursive: true, force: true })

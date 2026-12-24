@@ -15,4 +15,6 @@ export interface RulesEntry {
   locale: string; slug: string; url: string; sha512: string; schema: number
   minPolyglots: string; status: 'maintained' | 'draft'; maintainers: string[]
 }
-export interface Manifest { schema: 1; generated: string; tm: TmEntry[]; rules: RulesEntry[] }
+/** projects.json: every translate.wordpress.org project outside plugins and themes. */
+export interface ProjectsEntry { url: string; bytes: number; sha512: string; schema: 1; count: number }
+export interface Manifest { schema: 1; generated: string; tm: TmEntry[]; rules: RulesEntry[]; projects?: ProjectsEntry }

@@ -54,6 +54,20 @@ export function selfCheck(assets: Map<string, Buffer>, manifest: Manifest, state
       if (!b || sha512(b) !== loc.sha512) problems.push(`${code}: units file missing or sha512 mismatch`)
     })
   }
+  const pj = manifest.projects
+  if (pj && own(pj.url)) {
+    guard('projects.json', () => {
+      const b = asset(pj.url)
+      if (!b) { problems.push('projects.json asset missing'); return }
+      if (b.length !== pj.bytes) problems.push(`projects.json: bytes ${b.length} ≠ ${pj.bytes}`)
+      if (sha512(b) !== pj.sha512) problems.push('projects.json: sha512 mismatch')
+      const doc = JSON.parse(b.toString('utf8')) as { schema?: unknown; projects?: Array<{ path?: unknown }> }
+      if (doc.schema !== pj.schema) problems.push(`projects.json: schema ${String(doc.schema)} ≠ ${pj.schema}`)
+      const paths = Array.isArray(doc.projects) ? doc.projects.map((p) => p.path) : []
+      if (paths.length !== pj.count) problems.push(`projects.json: ${paths.length} projects ≠ count ${pj.count}`)
+      if (paths.some((p, i) => typeof p !== 'string' || (i > 0 && !(String(paths[i - 1]) < p)))) problems.push('projects.json: paths not sorted and unique')
+    })
+  }
   for (const [name, expected] of [['index.json', manifest], ['state.json', state]] as const) {
     guard(name, () => {
       const b = assets.get(name)
