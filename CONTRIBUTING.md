@@ -187,6 +187,9 @@ The build also turns red when a locale's project that is new since the last
 build is under 90% with no `exception`, so a direct push to `main` is checked
 as well. A project that falls under 90% later only gives a warning.
 - The rules file is valid for polyglots and meets the safety limits above.
+- Whether the file's mistakes and patterns match a translation in the locale's
+  own glossary. Matches are warnings, since some are fine, such as a name the
+  glossary keeps in English.
 - The pull request changes only one locale's folder. The repository
   maintainer may change several.
 - Whether a locale maintainer of that locale approved it.
