@@ -3,5 +3,8 @@ maintainers:
   - wporg: ekamran
     github: ekamran
     role: Locale Manager
+  - wporg: mayankmajeji
+    github: mayankmajeji
+    role: General Translation Editor
 rules:
   status: maintained
