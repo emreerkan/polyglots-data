@@ -102,3 +102,38 @@ jobs:
           if [ -f dist/report.md ]; then cat dist/report.md >> "$GITHUB_STEP_SUMMARY"; fi
           test -f dist/outcome.json || { echo "dist/outcome.json is missing: the build failed before it wrote an outcome" >&2; exit 1; }
           jq -e '.red | length == 0' dist/outcome.json
+
+  # Opens one issue per active meta project that core/tm.yaml does not have.
+  # A job of its own, so the build never holds a token that can write issues.
+  new-projects:
+    needs: build
+    # A red build still published its list, so it does not stop this check.
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'push' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '24.16.0'
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run new-projects -- --out dist/new-projects.json
+      - name: Open issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # Closed issues count too: closing one means the project stays out.
+          # Only this workflow's own issues count, so nobody else's title can hide a project.
+          gh api --paginate "repos/$GH_REPO/issues?state=all&creator=github-actions%5Bbot%5D&per_page=100" --jq '.[].title' > "$RUNNER_TEMP/titles"
+          jq -c '.[]' dist/new-projects.json | while IFS= read -r ISSUE; do
+            TITLE=$(jq -r .title <<< "$ISSUE")
+            if grep -Fxq -- "$TITLE" "$RUNNER_TEMP/titles"; then echo "Already reported: $TITLE"; continue; fi
+            jq -r .body <<< "$ISSUE" | gh issue create --title "$TITLE" --body-file -
+          done
