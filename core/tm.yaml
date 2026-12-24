@@ -33,10 +33,15 @@ projects:
   - path: meta/o2
   - path: meta/p2-breathe
   - path: meta/wp20
+  - path: meta/playground
+  - path: meta/contributor-toolkit
+  - path: meta/credits
   - path: wp-themes/twentytwentyone
   - path: wp-themes/twentytwentyfive
   - path: wp-themes/storefront
   - path: wp-themes/twentytwentyfour
+  - path: wp-themes/twentytwentythree
+  - path: wp-themes/twentytwentytwo
   - path: wp-plugins/ai-provider-for-anthropic/dev-readme
   - path: wp-plugins/ai/dev
   - path: wp-plugins/classic-editor/dev
@@ -57,3 +62,4 @@ projects:
   - path: wp-plugins/image-prioritizer/dev
   - path: wp-plugins/image-prioritizer/dev-readme
   - path: wp-plugins/secure-custom-fields/dev
+  - path: wp-plugins/wordpress-importer/dev

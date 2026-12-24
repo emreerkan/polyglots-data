@@ -34,10 +34,6 @@ projects:
     added: 2026-10-18
     by: psmits1567
     reviewed: Translated and reviewed by the nl_NL team.
-  - path: wp-themes/twentytwentythree
-    added: 2026-10-18
-    by: psmits1567
-    reviewed: Translated and reviewed by the nl_NL team.
   - path: wp-themes/neve
     added: 2026-10-18
     by: psmits1567
@@ -51,10 +47,6 @@ projects:
     by: psmits1567
     reviewed: Translated and reviewed by the nl_NL team.
   - path: wp-themes/lightning
-    added: 2026-10-18
-    by: psmits1567
-    reviewed: Translated and reviewed by the nl_NL team.
-  - path: wp-themes/twentytwentytwo
     added: 2026-10-18
     by: psmits1567
     reviewed: Translated and reviewed by the nl_NL team.
@@ -459,10 +451,6 @@ projects:
     by: psmits1567
     reviewed: Translated and reviewed by the nl_NL team.
   - path: wp-plugins/header-footer-elementor/dev
-    added: 2026-10-18
-    by: psmits1567
-    reviewed: Translated and reviewed by the nl_NL team.
-  - path: wp-plugins/wordpress-importer/dev
     added: 2026-10-18
     by: psmits1567
     reviewed: Translated and reviewed by the nl_NL team.
