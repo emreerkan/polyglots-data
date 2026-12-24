@@ -138,6 +138,20 @@ polyglots' [Locale rules](https://github.com/emreerkan/polyglots/blob/main/docs/
 - `rules.status` in `locale.yaml` is `maintained` only when the locale team
   agreed to the file. Otherwise it is `draft`.
 
+### What belongs in the rules file
+
+If the glossary can express it, put it in the glossary. The locale's glossary
+on translate.wordpress.org decides which word translates a term, and polyglots
+checks translations against it. A copy of those words in the rules file is a
+second source that falls behind when the glossary changes.
+
+The rules file is for what the glossary cannot express:
+
+- spelling, punctuation, grammar, and date and number formats,
+- the locale's register and formality,
+- an error that the glossary check misses. Say in the `note` why it needs a
+  rule.
+
 ### Rules that keep users safe
 
 Every polyglots user of a locale runs that locale's rules file. A bad regular
