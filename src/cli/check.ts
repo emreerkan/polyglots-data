@@ -14,6 +14,7 @@ import { loadWpLocales } from '../locales.js'
 import { checkRulesFile, loadRulesContext } from '../rules/check.js'
 import { polyglotsBin } from '../rules/polyglots.js'
 import { fixSamples } from '../rules/fix-safety.js'
+import { glossaryFindings } from '../rules/glossary.js'
 import { extractItems } from '../rules/items.js'
 import { renderSummary, type Section } from '../summary.js'
 import { createClient } from '../wporg/client.js'
@@ -112,6 +113,8 @@ try {
     let headText: string
     try { headText = readFileSync(join(root, f), 'utf8') } catch { sections.push({ title: `Rules: ${f}`, lines: ['Removed.'] }); continue }
     const r = await checkRulesFile(join(root, f), ctx)
+    const loc = wp.get(f.split('/')[1]!)
+    if (loc && !hasErrors(r.findings)) r.findings.push(...(await glossaryFindings(headText, loc, client)))
     const baseText = showFile(base, f)
     const baseDoc = baseText ? tryParse(baseText) : undefined
     const headDoc = tryParse(headText)

@@ -101,6 +101,10 @@ for more than 28 days or was left out, or a locale is over its size limit.
 A core project that translate.wordpress.org has no translation set for, for
 that locale, is left out with a warning only: the locale cannot fix it.
 
+A build of every locale also compares each rules file's mistakes and patterns
+with the locale's glossary, one request per locale, and lists the matches as
+warnings. This finds a glossary that changed after the rules were merged.
+
 ## Repository layout
 
 ```

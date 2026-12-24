@@ -20,6 +20,11 @@ export function rootApiUrl(): string {
   return `${BASE}/api/projects/`
 }
 
+/** One CSV with the whole glossary of a locale. Without the trailing slash it redirects. */
+export function glossaryExportUrl(l: WpLocale): string {
+  return `${BASE}/locale/${l.slug}/${l.set}/glossary/-export/`
+}
+
 export function exportUrl(path: string, l: WpLocale): string {
   checked(path)
   return `${BASE}/projects/${path}/${l.slug}/${l.set}/export-translations/?filters%5Bstatus%5D=current&format=po`

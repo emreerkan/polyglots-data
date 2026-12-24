@@ -8,6 +8,7 @@ import { poToUnits } from '../po/units.js'
 import { resolveProjects } from '../resolve.js'
 import type { OlderRules, RulesCheckResult } from '../rules/check.js'
 import { minPolyglotsFor } from '../rules/downlevel.js'
+import { glossaryFindings } from '../rules/glossary.js'
 import { TMX_FORMAT_VERSION, writeTmx } from '../tmx/write.js'
 import type { Unit } from '../types.js'
 import { findSet, parseProjectApi, type SetInfo } from '../wporg/api.js'
@@ -30,6 +31,8 @@ export interface BuildInput {
   rules: Map<string, { bytes: Buffer; check: RulesCheckResult; older?: OlderRules[] }>; now: Date
   /** Walk translate.wordpress.org for projects.json; otherwise the previous entry is carried forward. */
   walkProjects?: boolean
+  /** Compare each rules file with its locale's glossary: one request per locale. */
+  glossaries?: boolean
 }
 export interface ProjectLog { locale: string; path: string; action: 'cached' | 'downloaded' | 'stale' | 'missing'; units: number; note?: string }
 export interface BuildResult { assets: Map<string, Buffer>; manifest: Manifest; state: State; log: ProjectLog[]; red: string[]; warnings: string[]; publish: boolean; downloads: number; toolVersion: string }
@@ -258,6 +261,18 @@ async function projectsEntry(c: Ctx): Promise<ProjectsEntry | undefined> {
   return { url: releaseUrl(c.input.tag, 'projects.json'), bytes: bytes.length, sha512: hash, schema: PROJECTS_SCHEMA, count: walk.projects.length }
 }
 
+/**
+ * A glossary can change after a rules file was merged, which no pull request
+ * check sees. Runs last, so a failed request never costs an export or the project list.
+ */
+async function compareGlossaries(c: Ctx): Promise<void> {
+  for (const [code, r] of [...c.input.rules].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
+    const loc = c.input.wp.get(code)
+    if (!loc || r.check.findings.some((f) => f.level === 'error')) continue
+    for (const f of await glossaryFindings(r.bytes.toString('utf8'), loc, c.wporg)) c.warnings.push(`${code} rules: ${f.message}`)
+  }
+}
+
 /** Everything that decides "changed": rules URLs always name the new tag, so they are left out. */
 function comparable(m: Manifest | undefined): string {
   if (!m) return ''
@@ -284,6 +299,7 @@ export async function runBuild(input: BuildInput, wporg: HttpClient): Promise<Bu
     if (r.state) state.locales[l.code] = r.state
   }
   const projects = await projectsEntry(c)
+  if (input.glossaries) await compareGlossaries(c)
   const manifest: Manifest = { schema: 1, generated: input.now.toISOString(), tm: tm.sort(byLocale), rules: rulesEntries(c).sort(byLocale), ...(projects ? { projects } : {}) }
   // A damaged previous release means non-rebuilt locales lost their entries: build and report, never publish.
   // Recovery: a forced rebuild of every mapped TM locale carries nothing forward from the damaged release.
