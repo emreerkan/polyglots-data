@@ -47,7 +47,34 @@ const inLocale = (code: string, text: string) => {
 describe('downlevels', () => {
   it('leaves a file at the oldest schema alone', () => expect(downlevels('schema: 2\n', OLDEST_SCHEMA)).toEqual([]))
 
-  it('refuses a schema it cannot lower', () => expect(() => downlevels('schema: 4\n', 4)).toThrow('no conversion from rules schema 4 to 3'))
+  it('refuses a schema it cannot lower', () => expect(() => downlevels('schema: 5\n', 5)).toThrow('no conversion from rules schema 5 to 4'))
+
+  it('lowers schema 4 to 3 and 2, dropping glossaryForms, with one header naming the schema 4 file', () => {
+    const four = three.replace('schema: 3', 'schema: 4') + '\n# Verb forms.\nglossaryForms:\n  onaylamak: [onayla]\n'
+    const out = downlevels(four, 4).map((d) => ({ schema: d.schema, text: d.bytes.toString() }))
+    expect(out.map((d) => d.schema)).toEqual([2, 3])
+    const [two, threeOut] = out
+    const t3 = YAML.parse(threeOut!.text) as Record<string, unknown>
+    expect(t3.schema).toBe(3)
+    expect(t3.glossaryForms).toBeUndefined()
+    expect(t3.dateTime).toEqual({ clock: '24h', order: 'dmy', formats: { 'F j, Y': 'j F Y', 'g:i a': 'H:i' } })
+    expect(threeOut!.text).toMatch(/^# Generated from the schema 4 file for polyglots releases that read schema 3\.\n# Edit the schema 4 file, not this one\.\n/)
+    expect(threeOut!.text).toContain('# Top comment.')
+    const t2 = YAML.parse(two!.text) as Record<string, unknown>
+    expect(t2.schema).toBe(2)
+    expect(t2.glossaryForms).toBeUndefined()
+    expect(t2.dateTime).toBeUndefined()
+    expect(two!.text).toMatch(/^# Generated from the schema 4 file for polyglots releases that read schema 2\./)
+    expect(two!.text.match(/Generated from/g)).toHaveLength(1)
+    expect(two!.text).toContain('# From dateTime in the schema 4 file.')
+    expect(two!.text).toContain('# Top comment.')
+  })
+
+  it('keeps the schema 3 header for a schema 3 file', () => {
+    const [d] = lower(three)
+    expect(d!.text).toMatch(/^# Generated from the schema 3 file for polyglots releases that read schema 2\.\n# Edit the schema 3 file, not this one\.\n/)
+    expect(d!.text.match(/Generated from/g)).toHaveLength(1)
+  })
 
   it('turns dateTime into schema 2 hints and keeps the comments', () => {
     const [d, ...rest] = lower(three)
@@ -97,6 +124,8 @@ describe('downlevels', () => {
   it('names the schema of each row', () => {
     expect(minPolyglotsFor(2, '1.2.0')).toBe('1.0.0')
     expect(minPolyglotsFor(3, '1.2.0')).toBe('1.2.0')
+    expect(minPolyglotsFor(4, '1.8.0')).toBe('1.13.0')
+    expect(minPolyglotsFor(4, '1.13.0', 'schema: 4\nglossaryForms:\n  onaylamak: [onayla]\n')).toBe('1.13.0')
   })
 
   it('asks for 1.8.0 when a suggested date format has a non-ASCII letter', () => {
@@ -122,8 +151,8 @@ describe('checkOlderRules', () => {
   }, 60_000)
 
   it('reports a file it cannot lower as one failing row', async () => {
-    const [o] = await checkOlderRules(inLocale('tr_TR', 'schema: 4\n'), 4, ctx)
+    const [o] = await checkOlderRules(inLocale('tr_TR', 'schema: 5\n'), 5, ctx)
     expect(o!.schema).toBe(2)
-    expect(o!.check.findings[0]).toMatchObject({ level: 'error', check: 'downlevel', message: 'schema 2 version: no conversion from rules schema 4 to 3' })
+    expect(o!.check.findings[0]).toMatchObject({ level: 'error', check: 'downlevel', message: 'schema 2 version: no conversion from rules schema 5 to 4' })
   })
 })

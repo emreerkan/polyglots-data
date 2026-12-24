@@ -13,7 +13,7 @@ export const OLDEST_SCHEMA = 2
  * row at that schema. A schema missing here is new with the pinned version,
  * and its rows take the pin.
  */
-export const SCHEMA_MIN_POLYGLOTS: Readonly<Record<number, string>> = { 2: '1.0.0', 3: '1.2.0' }
+export const SCHEMA_MIN_POLYGLOTS: Readonly<Record<number, string>> = { 2: '1.0.0', 3: '1.2.0', 4: '1.13.0' }
 
 /**
  * Later polyglots releases that a file needs for what it says, not for its
@@ -60,19 +60,37 @@ interface Pattern { text?: string; find?: string; level?: string; note?: string;
 
 /**
  * Every older schema this file is also published at, from OLDEST_SCHEMA up
- * to one below its own, each as the bytes to publish. Comments are kept. A
+ * to one below its own, each as the bytes to publish. Comments are kept, and
+ * each lowered file opens with one header that names the file to edit. A
  * file at OLDEST_SCHEMA or below has none; a schema this build cannot lower
  * throws, and the build reports it.
  */
 export function downlevels(text: string, schema: number): Downlevel[] {
   const out: Downlevel[] = []
-  let current = text
+  const doc = YAML.parseDocument(text)
+  if (doc.errors.length) throw new Error(`rules file does not parse: ${doc.errors[0]!.message}`)
   for (let s = schema; s > OLDEST_SCHEMA; s--) {
-    if (s !== 3) throw new Error(`no conversion from rules schema ${s} to ${s - 1}`)
-    current = threeToTwo(current)
-    out.unshift({ schema: s - 1, bytes: Buffer.from(current) })
+    const step = STEPS[s]
+    if (!step) throw new Error(`no conversion from rules schema ${s} to ${s - 1}`)
+    step(doc, schema)
+    doc.set('schema', s - 1)
+    const lowered = doc.clone()
+    const header = ` Generated from the schema ${schema} file for polyglots releases that read schema ${s - 1}.\n Edit the schema ${schema} file, not this one.`
+    lowered.commentBefore = lowered.commentBefore ? `${header}\n\n${lowered.commentBefore}` : header
+    out.unshift({ schema: s - 1, bytes: Buffer.from(lowered.toString({ lineWidth: 0 })) })
   }
   return out
+}
+
+/** Each step lowers the document from its key schema by one; origin is the hand-written file's schema. */
+const STEPS: Readonly<Record<number, (doc: Document, origin: number) => void>> = { 4: fourToThree, 3: threeToTwo }
+
+/**
+ * Schema 4 to 3: glossaryForms goes. It has no schema 3 form: an older client
+ * reports those glossary terms as it did before the section existed.
+ */
+function fourToThree(doc: Document): void {
+  doc.delete('glossaryForms')
 }
 
 /**
@@ -83,9 +101,7 @@ export function downlevels(text: string, schema: number): Downlevel[] {
  * beyond those entries. names has no schema 2 form and goes. date-format and
  * name-order leave rules.enable and rules.disable.
  */
-function threeToTwo(text: string): string {
-  const doc = YAML.parseDocument(text)
-  if (doc.errors.length) throw new Error(`rules file does not parse: ${doc.errors[0]!.message}`)
+function threeToTwo(doc: Document, origin: number): void {
   const dateTime = (doc.toJS() as { dateTime?: { clock?: string; formats?: Record<string, string> } } | null)?.dateTime
   doc.delete('dateTime')
   doc.delete('names')
@@ -94,11 +110,7 @@ function threeToTwo(text: string): string {
     if (isSeq(seq)) seq.items = seq.items.filter((i) => !(isScalar(i) && SCHEMA_3_RULES.includes(i.value as string)))
   }
   const added = datePatterns(dateTime)
-  if (added.length) appendPatterns(doc, added)
-  doc.set('schema', 2)
-  const header = ` Generated from the schema 3 file for polyglots releases that read schema 2.\n Edit the schema 3 file, not this one.`
-  doc.commentBefore = doc.commentBefore ? `${header}\n\n${doc.commentBefore}` : header
-  return doc.toString({ lineWidth: 0 })
+  if (added.length) appendPatterns(doc, added, origin)
 }
 
 function datePatterns(dateTime: { clock?: string; formats?: Record<string, string> } | undefined): Pattern[] {
@@ -132,7 +144,7 @@ const same = (a: Pattern, b: Pattern) =>
   a.text === b.text && a.find === b.find && a.when?.source === b.when?.source && a.when?.notSource === b.when?.notSource
 
 /** Appends the patterns the file does not already have, under one comment. */
-function appendPatterns(doc: Document, patterns: Pattern[]): void {
+function appendPatterns(doc: Document, patterns: Pattern[], origin: number): void {
   let seq = doc.get('patterns', true)
   if (!isSeq(seq)) {
     seq = doc.createNode([])
@@ -143,7 +155,7 @@ function appendPatterns(doc: Document, patterns: Pattern[]): void {
   fresh.forEach((p, i) => {
     const node = doc.createNode(p)
     styled(node)
-    if (i === 0) { node.spaceBefore = true; node.commentBefore = ' From dateTime in the schema 3 file.' }
+    if (i === 0) { node.spaceBefore = true; node.commentBefore = ` From dateTime in the schema ${origin} file.` }
     ;(seq as YAML.YAMLSeq).items.push(node)
   })
 }

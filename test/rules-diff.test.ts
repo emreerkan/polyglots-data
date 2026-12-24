@@ -10,3 +10,14 @@ it('lists added and removed items', () => {
     { kind: 'when', where: 'patterns[0].when', change: 'added', text: 'notSource: x' },
   ])
 })
+
+it('lists added and removed glossary forms', () => {
+  const empty = { regexes: [], fixes: [], prompts: [], whens: [] }
+  const base = { ...empty, forms: [{ where: 'glossaryForms.onaylamak', text: 'onayla' }] }
+  const head = { ...empty, forms: [{ where: 'glossaryForms.onaylamak', text: 'onaylan' }] }
+  expect(diffItems(base, head)).toEqual([
+    { kind: 'form', where: 'glossaryForms.onaylamak', change: 'removed', text: 'onayla' },
+    { kind: 'form', where: 'glossaryForms.onaylamak', change: 'added', text: 'onaylan' },
+  ])
+  expect(diffItems(undefined, empty)).toEqual([])
+})

@@ -26,7 +26,7 @@
   "devDependencies": {
     "@types/gettext-parser": "9.0.0",
     "@types/node": "26.6.5",
-    "polyglots": "1.8.0",
+    "polyglots": "1.13.0",
     "tsx": "4.23.15",
     "typescript": "7.0.2",
     "vitest": "5.0.5"

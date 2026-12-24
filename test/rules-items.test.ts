@@ -59,3 +59,11 @@ it('adds the NFC form of a finding regex that polyglots also runs', () => {
     { where: 'patterns[1].find', source: 'e\u0301', flags: 'gu' },
   ])
 })
+
+it('extracts glossaryForms, one item per form, so the PR summary shows them', () => {
+  const items = extractItems({ schema: 4, glossaryForms: { onaylamak: ['onayla', 'onaylı'], ekle: 'bad', boş: [] , x: [3] } })
+  expect(items.forms).toEqual([
+    { where: 'glossaryForms.onaylamak', text: 'onayla' },
+    { where: 'glossaryForms.onaylamak', text: 'onaylı' },
+  ])
+})

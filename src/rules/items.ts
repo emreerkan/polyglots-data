@@ -8,7 +8,9 @@ export interface RegexItem { where: string; source: string; flags: string; deriv
 export interface FixItem { where: string; find?: string; text?: string; replace: string; flags: 'gu' | 'gui'; tag: string }
 export interface PromptItem { where: string; text: string }
 export interface WhenItem { where: string; source?: string; notSource?: string }
-export interface RulesItems { regexes: RegexItem[]; fixes: FixItem[]; prompts: PromptItem[]; whens: WhenItem[] }
+/** A glossaryForms entry: polyglots matches it as a literal at a word start, so it needs no regex gate, but it can hide a glossary finding. */
+export interface FormItem { where: string; text: string }
+export interface RulesItems { regexes: RegexItem[]; fixes: FixItem[]; prompts: PromptItem[]; whens: WhenItem[]; forms?: FormItem[] }
 
 type Obj = Record<string, unknown>
 const isObj = (v: unknown): v is Obj => typeof v === 'object' && v !== null && !Array.isArray(v)
@@ -47,6 +49,13 @@ export function extractItems(doc: unknown, tag = 'und'): RulesItems {
     }
     if (isObj(p.when)) out.whens.push({ where: `patterns[${i}].when`, ...(str(p.when.source) ? { source: p.when.source } : {}), ...(str(p.when.notSource) ? { notSource: p.when.notSource } : {}) })
   })
+  if (isObj(doc.glossaryForms)) {
+    const forms: FormItem[] = []
+    for (const [wording, list] of Object.entries(doc.glossaryForms)) {
+      if (Array.isArray(list)) for (const f of list) if (str(f)) forms.push({ where: `glossaryForms.${wording}`, text: f })
+    }
+    if (forms.length) out.forms = forms
+  }
   const se = doc.sentenceEnd
   if (isObj(se)) {
     if (Array.isArray(se.answers)) se.answers.forEach((a, i) => {
