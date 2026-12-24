@@ -3,9 +3,11 @@ name: PR check
 # pull_request_target runs this file and the checker as they are on the base
 # branch, so a pull request cannot change the checks it is judged by. Nothing
 # from the pull request runs here: its tree is only read, and its packages
-# are installed without scripts. The one exception is the maintainer's pull
-# request, whose own polyglots validates the rules files, so a pin bump and
-# the files that need it can land together. tsx runs in the pull request's
+# are not installed. npm reads the tree's .npmrc, whose `git` setting names a
+# program that npm runs for a git dependency, even with --ignore-scripts. The
+# one exception is the maintainer's pull request from this repository, whose
+# own polyglots validates the rules files, so a pin bump and the files that
+# need it can land together. tsx runs in the pull request's
 # tree, so it is pointed at the trusted tsconfig: the pull request's own
 # tsconfig `paths` would otherwise redirect the checker's imports to its
 # files. No cache: a cache written here would be shared with the base branch.
@@ -41,12 +43,20 @@ jobs:
           # The fork's tree is only read by the trusted checker (see the top of
           # this file); nothing in it runs, and the token is read-only.
           allow-unsafe-pr-checkout: true
+        env:
+          # Write a symbolic link as a plain file, so the checker cannot be
+          # led to read (and print) a file outside the tree.
+          GIT_CONFIG_COUNT: 1
+          GIT_CONFIG_KEY_0: core.symlinks
+          GIT_CONFIG_VALUE_0: 'false'
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: '24.16.0'
       - run: npm ci --ignore-scripts
         working-directory: trusted
-      - run: npm ci --ignore-scripts
+      - name: Install the maintainer's packages
+        if: github.event.pull_request.user.login == github.repository_owner && github.event.pull_request.head.repo.full_name == github.repository
+        run: npm ci --ignore-scripts
         working-directory: pr
       - name: Check
         working-directory: pr

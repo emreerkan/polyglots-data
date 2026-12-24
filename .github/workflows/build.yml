@@ -44,7 +44,9 @@ jobs:
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: '24.16.0'
-          cache: npm
+          # No npm cache: this job can write releases, and a cache entry can
+          # come from another workflow on main.
+          package-manager-cache: false
       - run: npm ci
       - run: npm test
       - name: Detect first run
