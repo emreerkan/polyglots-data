@@ -15,7 +15,7 @@
 # Any change re-reviews files of this locale from scratch on their next run.
 # Check the file with: polyglots rules check --file locales/tr_TR/rules.yaml
 
-schema: 3
+schema: 4
 
 rules:
   enable: [title-case, apostrophe, ampersand, number-format]
@@ -35,6 +35,61 @@ dateTime:
     'g:i a': 'H:i'
 
 glossaryStemRatio: 0.7
+
+# Other forms of tr glossary wordings that count as using them. Needs schema: 4.
+# Each form is found at the start of a word, whatever follows it.
+glossaryForms:
+  # access: erişim, erişebilir, erişilemedi
+  erişmek: [eriş]
+  # archives: the plural row does not accept the singular arşiv
+  arşivler: [arşiv]
+  # members: the plural row does not accept the singular üye
+  üyeler: [üye]
+  # documentation: the plural row does not accept the singular belge
+  belgeler: [belge]
+  # permission: the vowel drops in izni, izniniz
+  izin: [izn]
+  # featured: öne çıkan, öne çıkarılan
+  öne çıkarılmış: [öne çıkan, öne çıkar]
+  öne çıkarılmış görsel: [öne çıkan görsel, öne çıkarılan görsel]
+  öne çıkarılmış yazı: [öne çıkan yazı, öne çıkarılan yazı]
+  # are you sure you want: "istediğinizden emin misiniz"
+  istediğinize emin misiniz: [istediğinizden emin misiniz]
+  # sharing: paylaşım, paylaşma, paylaşarak
+  paylaşılıyor: [paylaş]
+  # type (verb): yazın, yazarken, yazdıkça
+  yazmak: [yazın, yazark, yazarak, yazarsa, yazıp, yazdık, yazdığ, yazabil]
+  # logged in, logged out, log in, log out
+  oturum açıldı: [oturum aç, oturumu aç]
+  oturum kapatıldı: [oturumu kapa, oturumunu kapa, oturumunuz kapa, oturumunuzu kapa, oturumları kapa]
+  oturum aç: [oturumu aç, oturumunuzu aç]
+  oturumu kapat: [oturumunu kapat, oturumunuzu kapat, oturumları kapat, oturumlarını kapat]
+  # pending: beklemede, bekliyor, bekleniyor
+  bekleyen: [beklemede, bekliyor, bekleniyor]
+  # audit: denetim
+  denetlemek: [denetim]
+  # approve: onayla, onaylayın, onaylıyorum
+  onaylamak: [onayla, onaylı]
+  # link (verb): bağla, bağlayın
+  bağlantı: [bağla]
+  # at the bottom: altında, alt kısmında
+  altta: [altında, altına, alt kısm, alt kısım, en alt]
+  # entry and register share this wording: kaydı, kaydınız, kaydolun
+  kayıt: [kaydı, kaydol]
+  # crop, subscribe, improved, following (people), refine, unapprove
+  kırpmak: [kırp]
+  abone olmak: [abone]
+  iyileştirildi: [iyileştir]
+  takip ediliyor: [takip et, takip ed]
+  daraltmak: [daralt]
+  reddetmek: [reddet, redded]
+  # hosting provider, self-hosted
+  barındırma hizmeti sağlayıcı: [barındırma sağlayıcı]
+  kullanıcı tarafından barındırılan: [barındır]
+  # aspect ratio: the same words without the hyphen
+  en-boy oranı: [en boy oran, en/boy oran]
+  # authenticator app
+  kimlik doğrulayıcı uygulaması: [kimlik doğrulama uygulama]
 
 # A list written here replaces the built-in one, so the pack's names are all
 # repeated. Added from §1: Türk Dil Kurumu, and the names of religions.

@@ -10,6 +10,7 @@
     "build": "tsx src/cli/build.ts",
     "check": "tsx src/cli/check.ts",
     "check-paths": "tsx src/cli/check-paths.ts",
+    "new-projects": "tsx src/cli/new-projects.ts",
     "smoke": "tsx src/cli/smoke.ts",
     "update-locales": "tsx src/cli/update-locales.ts",
     "test": "vitest run",

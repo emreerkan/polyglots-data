@@ -6,7 +6,7 @@
 #
 # Style guide: https://hi.wordpress.org/team/handbook/style-guide/
 # Its version for agents:
-# https://hi.wordpress.org/team/files/2026/12/wp-hindi-style-agents.txt
+# https://hi.wordpress.org/team/handbook/style-guide-for-agents/
 #
 # Counts are from the approved translations of wp/dev and wp/dev/admin,
 # 8,817 strings including plural forms, exported on 2026-10-19.
@@ -23,9 +23,10 @@ guidance: |
   The hi_IN glossary is the team's reference; use its terms.
   End a sentence with the danda "।" where the English ends with a full stop, not with a Latin full stop or a vertical bar.
   Write Western digits (0-9), not Devanagari digits.
-  Write the nukta in loanwords that need it, such as "फ़ाइल", "फ़ीड" and "फ़िल्टर".
-  Interface and technical nouns are usually transliterated, such as "प्लगइन", "पोस्ट", "थीम" and "डैशबोर्ड". General concepts are translated, such as "लेखक", "टिप्पणी", "शीर्षक" and "उपयोगकर्ता".
-  Keep acronyms and code in Latin script, such as API, PHP, JSON, CSS and HTML.
+  Write the nukta in loanwords from English and Urdu that need it, such as "फ़ाइल", "फ़ीड", "फ़िल्टर" and "ख़ाली", but not on क: "तरीका", "बाकी".
+  Interface and technical nouns are usually transliterated, such as "प्लगइन", "पोस्ट", "थीम" and "डैशबोर्ड", and general concepts translated, such as "लेखक", "टिप्पणी" and "शीर्षक". The real test is everyday speech: use the word people say aloud, such as "फ़ीडबैक" and "बैकग्राउंड".
+  Do not carry the English plural -s into Hindi: "ब्लॉक", "पोस्ट", "थीम". Only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it.
+  Keep acronyms and code in Latin script, such as API, ID, PHP, JSON, CSS, HTML and URL.
   Placeholders may change order, because Hindi puts the verb last, as in "%2$s में से %1$s".
 
 # From the approved translations of wp/dev and wp/dev/admin on
@@ -43,9 +44,6 @@ dateTime:
     'M j': 'j M'
 
 mistakes:
-  - wrong: इंस्टॉल
-    right: स्थापित
-    note: The glossary writes install as "स्थापित". Core has 137 "स्थापित" and 13 "इंस्टॉल".
   - wrong: अद्यतन
     right: अपडेट
     note: The glossary writes update as "अपडेट". Core has 277 "अपडेट" and 30 "अद्यतन".
@@ -117,6 +115,169 @@ mistakes:
     right: दिखाई
     note: Use the modern standard ending "दिखाई". Core has 48 "दिखाई" and none of "दिखायी".
 
+  # Spelling from the style guide for agents (2026-12-24): the nukta in
+  # loanwords. Counts here and in the next list are from wp/dev and
+  # wp/dev/admin, 11,544 translations including plural forms, exported on
+  # 2026-12-24.
+  - wrong: फॉन्ट
+    right: फ़ॉन्ट
+    note: Font takes the nukta. Core has 74 "फ़ॉन्ट" and 6 "फॉन्ट".
+  - wrong: फुटर
+    right: फ़ुटर
+    note: Footer takes the nukta. Core has 6 "फ़ुटर" and 9 "फुटर".
+  - wrong: फोल्डर
+    right: फ़ोल्डर
+    note: Folder takes the nukta. Core has 16 "फ़ोल्डर" and 2 "फोल्डर".
+  - wrong: ब्राउजर
+    right: ब्राउज़र
+    note: Browser takes the nukta. Core has 48 "ब्राउज़र" and 1 "ब्राउजर".
+  - wrong: फील्ड
+    right: फ़ील्ड
+    note: Field takes the nukta. Core has 82 "फ़ील्ड" and 4 "फील्ड".
+  - wrong: फोरम
+    right: फ़ोरम
+    note: Forum takes the nukta. Core has 7 "फ़ोरम" and 1 "फोरम".
+  - wrong: ड्राफ्ट
+    right: ड्राफ़्ट
+    note: Draft takes the nukta. Core has 10 "ड्राफ़्ट" and 18 "ड्राफ्ट".
+  - wrong: जोन
+    right: ज़ोन
+    note: Zone takes the nukta. Core has 9 "ज़ोन" and none of "जोन".
+  - wrong: जरूरी
+    right: ज़रूरी
+    note: The word takes the nukta. Core has 6 "ज़रूरी" and 2 "जरूरी".
+  - wrong: जरिए
+    right: ज़रिए
+    note: The word takes the nukta. Core has 4 "ज़रिए" and none of "जरिए".
+  - wrong: दस्तावेज
+    right: दस्तावेज़
+    note: Document takes the nukta. Core has 51 "दस्तावेज़" and 5 "दस्तावेज".
+  - wrong: कस्टमाइज
+    right: कस्टमाइज़
+    note: Customize takes the nukta. Core has 39 "कस्टमाइज़" and 3 "कस्टमाइज".
+  - wrong: खराब
+    right: ख़राब
+    note: The word takes the nukta. Core has none of "ख़राब" and 3 "खराब".
+  - wrong: खाली
+    right: ख़ाली
+    note: The word takes the nukta. Core has 2 "ख़ाली" and 67 "खाली".
+  - wrong: खुद
+    right: ख़ुद
+    note: The word takes the nukta. Core has none of "ख़ुद" and 12 "खुद".
+  - wrong: गलत
+    right: ग़लत
+    note: The word takes the nukta. Core has 1 "ग़लत" and 27 "गलत".
+  - wrong: गायब
+    right: ग़ायब
+    note: The word takes the nukta. Core has none of "ग़ायब" and 14 "गायब".
+  - wrong: चीज
+    right: चीज़
+    note: The word takes the nukta. Core has 3 "चीज़" and 8 "चीज".
+  - wrong: फ्लो
+    right: फ़्लो
+    note: Flow takes the nukta. Core has 6 "फ़्लो" and 1 "फ्लो".
+  - wrong: फीडबैक
+    right: फ़ीडबैक
+    note: The glossary writes feedback as "फ़ीडबैक", with the nukta. Core has neither.
+  - wrong: फ्रंट
+    right: फ़्रंट
+    note: Front takes the nukta, as in the glossary's front end, "फ़्रंट-एंड". Core has 1 "फ़्रंट" and 8 "फ्रंट".
+  - wrong: तारीख
+    right: तारीख़
+    note: Date takes the nukta, as in the glossary's "तारीख़". Core has none of "तारीख़" and 36 "तारीख".
+  - wrong: यूजरनेम
+    right: यूज़रनेम
+    note: The glossary writes username as "यूज़रनेम", with the nukta. Core has 15 "यूज़रनेम" and none of "यूजरनेम".
+
+  # The style guide does not carry the English plural -s into Hindi; only
+  # "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. These are the forms core uses.
+  - wrong: थीम्स
+    right: थीम
+    note: The style guide writes Themes as "थीम", never "थीम्स". Core has 397 "थीम" and 38 "थीम्स".
+  - wrong: ब्लॉक्स
+    right: ब्लॉक
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 392 "ब्लॉक" and 11 "ब्लॉक्स".
+  - wrong: टैग्स
+    right: टैग
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 112 "टैग" and 18 "टैग्स".
+  - wrong: लिंक्स
+    right: लिंक
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 272 "लिंक" and 25 "लिंक्स".
+  - wrong: पैटर्न्स
+    right: पैटर्न
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 142 "पैटर्न" and 6 "पैटर्न्स".
+  - wrong: विजेट्स
+    right: विजेट
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 129 "विजेट" and 23 "विजेट्स".
+  - wrong: पोस्ट्स
+    right: पोस्ट
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 570 "पोस्ट" and 5 "पोस्ट्स".
+  - wrong: टेम्पलेट्स
+    right: टेम्पलेट
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 159 "टेम्पलेट" and 8 "टेम्पलेट्स".
+  - wrong: टर्म्स
+    right: टर्म
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 69 "टर्म" and 19 "टर्म्स".
+  - wrong: स्टाइल्स
+    right: स्टाइल
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 69 "स्टाइल" and 9 "स्टाइल्स".
+  - wrong: अपडेट्स
+    right: अपडेट
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 363 "अपडेट" and 8 "अपडेट्स".
+  - wrong: फ़ॉन्ट्स
+    right: फ़ॉन्ट
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 70 "फ़ॉन्ट" and 4 "फ़ॉन्ट्स".
+  - wrong: फ़ील्ड्स
+    right: फ़ील्ड
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 79 "फ़ील्ड" and 3 "फ़ील्ड्स".
+  - wrong: फ़िल्टर्स
+    right: फ़िल्टर
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 85 "फ़िल्टर" and 2 "फ़िल्टर्स".
+  - wrong: ट्रैकबैक्स
+    right: ट्रैकबैक
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 12 "ट्रैकबैक" and 6 "ट्रैकबैक्स".
+  - wrong: पिंगबैक्स
+    right: पिंगबैक
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 15 "पिंगबैक" and 3 "पिंगबैक्स".
+  - wrong: अपलोड्स
+    right: अपलोड
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 194 "अपलोड" and 4 "अपलोड्स".
+  - wrong: बग्स
+    right: बग
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 15 "बग" and 4 "बग्स".
+  - wrong: स्ट्रिंग्स
+    right: स्ट्रिंग
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 80 "स्ट्रिंग" and 2 "स्ट्रिंग्स".
+  - wrong: इवेंट्स
+    right: इवेंट
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 5 "इवेंट" and 2 "इवेंट्स".
+  - wrong: हेडर्स
+    right: हेडर
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 44 "हेडर" and 4 "हेडर्स".
+
+  # The glossary decides the words, and polyglots checks them, so this file
+  # does not repeat them. These few are here because the glossary check
+  # misses them; each note says why.
+  - wrong: आइकॉन
+    right: आइकन
+    note: The glossary writes icon as "आइकन". The glossary check misses "आइकॉन" because the two spellings are so close.
+  - wrong: दस्तावेज़ीकरण
+    right: दस्तावेज़
+    note: The glossary writes documentation as "दस्तावेज़". The glossary check misses "दस्तावेज़ीकरण" because it starts with that word.
+  - wrong: वैकल्पिक टेक्स्ट
+    right: ऑल्ट टेक्स्ट
+    note: The glossary writes alt text as "ऑल्ट टेक्स्ट". The glossary check looks only for the English term and its plural, so it misses "alternative text".
+  - wrong: पूर्वावलोकन
+    right: प्रीव्यू
+    note: The glossary writes preview as "प्रीव्यू". The glossary check looks only for the English term and its plural, so it misses "previewing" and "previewed".
+  - wrong: अनुमोदित
+    right: स्वीकृत
+    note: The glossary writes approved as "स्वीकृत". The glossary check looks only for the English term and its plural, so it misses "approved".
+  - wrong: चयनित
+    note: Selected is "चुना गया" or "चुने गए"; the noun selection stays "चयन". The glossary check looks only for the English term and its plural, so it misses "selected".
+  - wrong: पंजीकृत
+    note: Registered users are "रजिस्टर्ड उपयोगकर्ता"; "is registered" is "रजिस्टर किया गया". The glossary check looks only for the English term and its plural, so it misses "registered".
+
 patterns:
   - find: '[\u0900-\u097F]\.\s*$'
     level: hint
@@ -165,3 +326,53 @@ patterns:
     level: hint
     when: { source: 'locale' }
     note: The style guide writes locale as "लोकेल". "स्थान" means location.
+
+  # Spelling from the style guide for agents (2026-12-24).
+  - text: क़
+    level: hint
+    note: The style guide says not to use a nukta on क, including in Urdu loanwords, as in "तरीका", "वाकई" and "बाकी". Core still has 3 older translations with "क़" ("वक़्त" twice, "क़िस्म" once).
+
+  # Words the glossary check misses, as above. "स्थापित" is right for
+  # establish, "उत्पन्न" for arise and "आवश्यक" for necessary, so those hints
+  # need the English word in the source.
+  - find: '(?<![\p{L}\p{M}])आईडी'
+    level: hint
+    note: The glossary keeps ID in Latin letters. The glossary check skips terms shorter than three letters.
+  - find: '(?<![\p{L}\p{M}])पंजीकरण(?!\s*कर)'
+    level: hint
+    note: The glossary writes registration as "रजिस्ट्रेशन". The glossary check looks only for the English term and its plural, so it misses "registration".
+  - find: '(?<![\p{L}\p{M}])सहेज(?!ें)'
+    level: hint
+    note: The glossary writes save as "सेव करें" and saved as "सेव किया गया". The glossary check looks only for the English term and its plural, so it misses "saved", "saving" and "unsaved".
+  - text: स्थापित
+    level: hint
+    when: { source: 'install' }
+    note: The glossary writes installed as "इंस्टॉल किया गया" and installing as "इंस्टॉल हो रहा है". The glossary check looks only for the English term and its plural, so it misses both.
+  - text: स्थापना
+    level: hint
+    when: { source: 'install' }
+    note: The glossary writes installation as "इंस्टॉलेशन". The glossary check looks only for the English term and its plural, so it misses "installation".
+  - text: उत्पन्न
+    level: hint
+    when: { source: 'generat' }
+    note: The glossary writes generated as "जनरेट किया गया" and generating as "जनरेट हो रहा है". The glossary check looks only for the English term and its plural, so it misses both.
+  - text: निर्धारित
+    level: hint
+    when: { source: 'schedul' }
+    note: The glossary writes schedule as "शेड्यूल करें". The glossary check looks only for the English term and its plural, so it misses "scheduled".
+  - text: पुनर्स्थापित
+    level: hint
+    when: { source: 'restor' }
+    note: The glossary writes restore as "बहाल करें". The glossary check looks only for the English term and its plural, so it misses "restored" and "restoring".
+  - find: '(?<![\p{L}\p{M}])आवश्यक(?![\p{L}\p{M}])'
+    level: hint
+    when: { source: 'requir' }
+    note: The glossary writes required as "ज़रूरी". The glossary check looks only for the English term and its plural, so it misses "requires" and "require".
+  - text: संपादक
+    level: hint
+    when: { source: 'block editor' }
+    note: The block editor is "ब्लॉक एडिटर". The glossary lists editor twice, "एडिटर" for the tool and "संपादक" for the person, so the glossary check accepts either.
+  - text: संपादक
+    level: hint
+    when: { source: 'code editor' }
+    note: The code editor is "कोड एडिटर". The glossary lists editor twice, "एडिटर" for the tool and "संपादक" for the person, so the glossary check accepts either.
