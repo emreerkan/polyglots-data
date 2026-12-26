@@ -37,6 +37,7 @@ projects:
   - path: meta/contributor-toolkit
   - path: meta/credits
   - path: wp-themes/twentytwentyone
+  - path: wp-themes/ipsum
   - path: wp-themes/twentytwentyfive
   - path: wp-themes/storefront
   - path: wp-themes/twentytwentyfour
