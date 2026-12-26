@@ -7,7 +7,7 @@ import { runBuild, type BuildInput } from '../src/build/run.js'
 import { selfCheck } from '../src/build/selfcheck.js'
 import { sha512 } from '../src/build/state.js'
 import type { HttpClient } from '../src/wporg/client.js'
-import { apiUrl, exportUrl } from '../src/wporg/urls.js'
+import { apiUrl, exportUrl, glossaryExportUrl } from '../src/wporg/urls.js'
 
 const TR = { slug: 'tr', set: 'default' }
 const wp = new Map([['tr_TR', TR], ['el', { slug: 'el', set: 'default' }]])
@@ -274,6 +274,39 @@ describe('runBuild', () => {
       const r = await runBuild(input({ repo: repo([]), previous: previousFrom(ok), tag: 'data-20261023-030000', now: new Date('2026-10-23T03:00:00Z'), rules: new Map([['tr_TR', { bytes: three, check: check(3, 'bad') }]]) }), client(files))
       expect(r.manifest.rules).toEqual(ok.manifest.rules)
     })
+  })
+})
+
+describe('rules against the glossary', () => {
+  const bytes = Buffer.from('schema: 2\nmistakes:\n  - wrong: kur\n    right: yükle\n')
+  const check = { file: 'f', findings: [], items: { regexes: [], fixes: [], prompts: [], whens: [] }, schema: 2 }
+  const rules = new Map([['tr_TR', { bytes, check }]])
+  const files = { [apiUrl('wp/dev')]: api(1), [exportUrl('wp/dev', TR)]: po([['Post', 'Yazı']]) }
+  const glossary = { [glossaryExportUrl(TR)]: Buffer.from('en,tr,pos,description\ninstall,kur,verb,\n') }
+
+  it('warns about a match and still publishes the rules', async () => {
+    const c = client({ ...files, ...glossary })
+    const r = await runBuild(input({ repo: repo([]), rules, glossaries: true }), c)
+    expect(r.warnings).toEqual(['tr_TR rules: glossary "install" = "kur": "kur" -> "yükle"'])
+    expect(r.red).toEqual([])
+    expect(r.manifest.rules.map((e) => e.locale)).toEqual(['tr_TR'])
+    expect(c.calls.filter((u) => u === glossaryExportUrl(TR)).length).toBe(1)
+  })
+
+  it('only warns when the glossary cannot be fetched', async () => {
+    const r = await runBuild(input({ repo: repo([]), rules, glossaries: true }), client({ ...files, [glossaryExportUrl(TR)]: 503 }))
+    expect(r.warnings).toEqual(['tr_TR rules: not compared with the glossary: HTTP 503'])
+    expect(r.red).toEqual([])
+    expect(r.publish).toBe(true)
+  })
+
+  it('does not ask for the glossary in a build of some locales, or for a file that failed its checks', async () => {
+    const some = client({ ...files, ...glossary })
+    await runBuild(input({ repo: repo([]), rules }), some)
+    const bad = { ...check, findings: [{ level: 'error' as const, check: 'redos', message: 'bad' }] }
+    const failed = client({ ...files, ...glossary })
+    await runBuild(input({ repo: repo([]), rules: new Map([['tr_TR', { bytes, check: bad }]]), glossaries: true }), failed)
+    expect([...some.calls, ...failed.calls]).not.toContain(glossaryExportUrl(TR))
   })
 })
 

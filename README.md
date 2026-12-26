@@ -106,6 +106,10 @@ After a scheduled or manual build, a second job compares `projects.json` with
 does not have. Closing the issue is the answer: the job never opens a second
 one for the same project.
 
+A build of every locale also compares each rules file's mistakes and patterns
+with the locale's glossary, one request per locale, and lists the matches as
+warnings. This finds a glossary that changed after the rules were merged.
+
 ## Repository layout
 
 ```

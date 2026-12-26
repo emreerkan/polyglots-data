@@ -41,6 +41,8 @@ if (argErrors.length) {
   for (const e of argErrors) console.error(e)
   process.exit(1)
 }
+// Only a full build, such as the monthly one, reads the glossaries: a push changes a few locales, and PR CI compared its rules files.
+const glossaries = rebuild.length === 0 && !values['changed-from']
 if (rebuild.length === 0 && values['changed-from'] && !/^0+$/.test(values['changed-from'])) {
   const files = execFileSync('git', ['diff', '--name-only', values['changed-from'], 'HEAD'], { encoding: 'utf8' }).split('\n').filter(Boolean)
   rebuild = localesFromChanges(files, withTm)
@@ -67,7 +69,7 @@ const github = createClient({ host: 'github.com', delayMs: 0, timeoutMs: 120_000
 const previous = await loadPrevious(github, { firstRun: values['first-run'] ?? false, base: values['previous-base'] })
 const result = await runBuild({
   repo, wp, previous, rebuild, force: values.force ?? false, accept: new Set(accept),
-  tag: values.tag, toolVersion, minPolyglots, rules, now: new Date(), walkProjects: values.projects ?? false,
+  tag: values.tag, toolVersion, minPolyglots, rules, now: new Date(), walkProjects: values.projects ?? false, glossaries,
 }, createClient())
 
 rmSync(out, { recursive: true, force: true })
