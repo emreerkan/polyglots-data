@@ -1,6 +1,6 @@
 # polyglots rules for ru_RU (ru)
 #
-# Draft for the ru_RU locale team to review, not yet confirmed by them.
+# Reviewed on 2026-12-27 by Yui (fierevere) of the ru_RU locale team.
 # Written from the team's sources:
 #   - Вниманию переводчиков, the ru team's style guide (cited as "Guide"):
 #     https://ru.wordpress.org/team/handbook/for-translators-attention/
@@ -33,17 +33,18 @@ guidance: 'Russian translation for WordPress. The ru glossary is binding for ter
 
 # From the approved translations of wp/dev and wp/dev/admin on
 # translate.wordpress.org, exported on 2026-12-16. Every translated time is
-# 24-hour, and every translated date puts the day first. "F j, Y" and
-# "M j, Y" are left out: the approved translations disagree between month
-# names ("j F Y", "j M Y") and numbers ("d.m.Y"). "n/j/Y" is approved as
-# "d/m/Y"; Russian usually writes "d.m.Y", so the team should confirm it.
+# 24-hour, and every translated date puts the day first. The ru team chose
+# "j F Y" for "F j, Y" and "d.m.Y" for "n/j/Y" on 2026-12-27; some approved
+# strings still differ. "M j, Y" is left out: the approved translations
+# disagree between "j M Y" and "d.m.Y".
 dateTime:
   clock: 24h
   order: dmy
   formats:
     'M j': 'j M'
-    'n/j/Y': 'd/m/Y'
+    'n/j/Y': 'd.m.Y'
     'g:i a': 'H:i'
+    'F j, Y': 'j F Y'
 
 mistakes: []
 

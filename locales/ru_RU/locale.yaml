@@ -1,4 +1,6 @@
 locale: ru_RU
-maintainers: []
+maintainers:
+  - wporg: fierevere
+    role: Locale Manager
 rules:
-  status: draft
+  status: maintained
