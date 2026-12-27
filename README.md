@@ -121,6 +121,9 @@ A build of every locale also compares each rules file's mistakes and patterns
 with the locale's glossary, one request per locale, and lists the matches as
 warnings. This finds a glossary that changed after the rules were merged.
 
+Every build compares the table under [Locales](#locales) with the files in
+`locales/` and lists each row to change as a warning.
+
 ## Repository layout
 
 ```

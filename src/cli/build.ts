@@ -6,6 +6,7 @@ import { loadPrevious } from '../build/previous.js'
 import { renderReport } from '../build/report.js'
 import { runBuild } from '../build/run.js'
 import { selfCheck } from '../build/selfcheck.js'
+import { readmeWarnings } from '../check/readme.js'
 import { loadRepo } from '../config/load.js'
 import { loadWpLocales } from '../locales.js'
 import { LATEST } from '../manifest.js'
@@ -71,6 +72,7 @@ const result = await runBuild({
   repo, wp, previous, rebuild, force: values.force ?? false, accept: new Set(accept),
   tag: values.tag, toolVersion, minPolyglots, rules, now: new Date(), walkProjects: values.projects ?? false, glossaries,
 }, createClient())
+result.warnings.push(...readmeWarnings(readFileSync(join(root, 'README.md'), 'utf8'), repo.locales.values()))
 
 rmSync(out, { recursive: true, force: true })
 mkdirSync(join(out, 'release'), { recursive: true })
