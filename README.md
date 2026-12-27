@@ -52,12 +52,13 @@ locale still get updates. Each release holds:
 |---|---|---|
 | nl_NL | yes | maintained |
 | tr_TR | yes | maintained |
+| hi_IN | yes | maintained |
+| ru_RU | – | maintained |
 | sv_SE | – | draft |
 | el | – | draft |
 | th | – | draft |
 | bo | – | draft |
 | dzo | – | draft |
-| hi_IN | yes | draft |
 | hu_HU | – | draft |
 | ja | – | draft |
 | ko_KR | – | draft |
