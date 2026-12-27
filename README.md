@@ -54,6 +54,7 @@ locale still get updates. Each release holds:
 | tr_TR | yes | maintained |
 | hi_IN | yes | maintained |
 | ru_RU | – | maintained |
+| es_ES | – | maintained |
 | sv_SE | – | draft |
 | el | – | draft |
 | th | – | draft |
@@ -67,6 +68,15 @@ locale still get updates. Each release holds:
 | zh_TW | – | draft |
 | zh_HK | – | draft |
 | km | – | draft |
+| de_CH | – | draft |
+| de_DE | – | draft |
+| es_CO | – | draft |
+| es_MX | – | draft |
+| es_VE | – | draft |
+| fr_BE | – | draft |
+| fr_CA | – | draft |
+| fr_FR | – | draft |
+| nl_BE | – | draft |
 
 A rules file is `maintained` when the locale team agreed to it, and `draft`
 otherwise. To add a locale, a TM project or a rule, see
