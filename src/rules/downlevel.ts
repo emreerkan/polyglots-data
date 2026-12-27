@@ -13,7 +13,7 @@ export const OLDEST_SCHEMA = 2
  * row at that schema. A schema missing here is new with the pinned version,
  * and its rows take the pin.
  */
-export const SCHEMA_MIN_POLYGLOTS: Readonly<Record<number, string>> = { 2: '1.0.0', 3: '1.2.0', 4: '1.13.0' }
+export const SCHEMA_MIN_POLYGLOTS: Readonly<Record<number, string>> = { 2: '1.0.0', 3: '1.2.0', 4: '1.13.0', 5: '1.15.0' }
 
 /**
  * Later polyglots releases that a file needs for what it says, not for its
@@ -83,7 +83,15 @@ export function downlevels(text: string, schema: number): Downlevel[] {
 }
 
 /** Each step lowers the document from its key schema by one; origin is the hand-written file's schema. */
-const STEPS: Readonly<Record<number, (doc: Document, origin: number) => void>> = { 4: fourToThree, 3: threeToTwo }
+const STEPS: Readonly<Record<number, (doc: Document, origin: number) => void>> = { 5: fiveToFour, 4: fourToThree, 3: threeToTwo }
+
+/**
+ * Schema 5 to 4: existingTranslations goes. It has no schema 4 form: an older
+ * client trusts the approved translations, as it did before the key existed.
+ */
+function fiveToFour(doc: Document): void {
+  doc.delete('existingTranslations')
+}
 
 /**
  * Schema 4 to 3: glossaryForms goes. It has no schema 3 form: an older client

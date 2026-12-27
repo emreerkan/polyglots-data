@@ -47,7 +47,7 @@ const inLocale = (code: string, text: string) => {
 describe('downlevels', () => {
   it('leaves a file at the oldest schema alone', () => expect(downlevels('schema: 2\n', OLDEST_SCHEMA)).toEqual([]))
 
-  it('refuses a schema it cannot lower', () => expect(() => downlevels('schema: 5\n', 5)).toThrow('no conversion from rules schema 5 to 4'))
+  it('refuses a schema it cannot lower', () => expect(() => downlevels('schema: 6\n', 6)).toThrow('no conversion from rules schema 6 to 5'))
 
   it('lowers schema 4 to 3 and 2, dropping glossaryForms, with one header naming the schema 4 file', () => {
     const four = three.replace('schema: 3', 'schema: 4') + '\n# Verb forms.\nglossaryForms:\n  onaylamak: [onayla]\n'
@@ -68,6 +68,20 @@ describe('downlevels', () => {
     expect(two!.text.match(/Generated from/g)).toHaveLength(1)
     expect(two!.text).toContain('# From dateTime in the schema 4 file.')
     expect(two!.text).toContain('# Top comment.')
+  })
+
+  it('lowers schema 5 to 4, 3 and 2, dropping existingTranslations and keeping glossaryForms at 4', () => {
+    const five = three.replace('schema: 3', 'schema: 5') + '\n# Some are wrong.\nexistingTranslations: review\n\nglossaryForms:\n  onaylamak: [onayla]\n'
+    const out = downlevels(five, 5).map((d) => ({ schema: d.schema, text: d.bytes.toString() }))
+    expect(out.map((d) => d.schema)).toEqual([2, 3, 4])
+    for (const d of out) {
+      const doc = YAML.parse(d.text) as Record<string, unknown>
+      expect(doc.schema).toBe(d.schema)
+      expect(doc.existingTranslations).toBeUndefined()
+      expect(doc.glossaryForms).toEqual(d.schema === 4 ? { onaylamak: ['onayla'] } : undefined)
+      expect(d.text).not.toContain('Some are wrong')
+      expect(d.text.match(/Generated from the schema 5 file/g)).toHaveLength(1)
+    }
   })
 
   it('keeps the schema 3 header for a schema 3 file', () => {
@@ -125,6 +139,7 @@ describe('downlevels', () => {
     expect(minPolyglotsFor(2, '1.2.0')).toBe('1.0.0')
     expect(minPolyglotsFor(3, '1.2.0')).toBe('1.2.0')
     expect(minPolyglotsFor(4, '1.8.0')).toBe('1.13.0')
+    expect(minPolyglotsFor(5, '1.16.0')).toBe('1.15.0')
     expect(minPolyglotsFor(4, '1.13.0', 'schema: 4\nglossaryForms:\n  onaylamak: [onayla]\n')).toBe('1.13.0')
   })
 
@@ -151,8 +166,8 @@ describe('checkOlderRules', () => {
   }, 60_000)
 
   it('reports a file it cannot lower as one failing row', async () => {
-    const [o] = await checkOlderRules(inLocale('tr_TR', 'schema: 5\n'), 5, ctx)
+    const [o] = await checkOlderRules(inLocale('tr_TR', 'schema: 6\n'), 6, ctx)
     expect(o!.schema).toBe(2)
-    expect(o!.check.findings[0]).toMatchObject({ level: 'error', check: 'downlevel', message: 'schema 2 version: no conversion from rules schema 5 to 4' })
+    expect(o!.check.findings[0]).toMatchObject({ level: 'error', check: 'downlevel', message: 'schema 2 version: no conversion from rules schema 6 to 5' })
   })
 })
