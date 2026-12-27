@@ -15,7 +15,7 @@
 #
 # Check the file with: polyglots rules check --file locales/ru_RU/rules.yaml
 
-schema: 3
+schema: 4
 
 formality: formal
 
@@ -45,6 +45,14 @@ dateTime:
     'n/j/Y': 'd.m.Y'
     'g:i a': 'H:i'
     'F j, Y': 'j F Y'
+
+# The glossary has "рубрика" for category, and its note keeps "категория" for
+# WooCommerce products. The ru team writes "рубрика" for content (posts, links)
+# and "категория" for the rest: products, abilities, icons. The glossary check
+# cannot read the note, so it flagged 209 approved strings of wp/dev,
+# wp/dev/admin and WooCommerce on 2026-12-27.
+glossaryForms:
+  рубрика: [категори]
 
 mistakes: []
 
@@ -101,6 +109,14 @@ patterns:
     level: hint
     when: {source: header}
     note: 'Glossary: header is "заголовок" ("заголовок сайта"), not "шапка"'
+
+  # The ru team: a product category is "категория". Matches 8 approved strings
+  # of WooCommerce on 2026-12-27, all real, and none of wp/dev. TM: 0.
+  - find: '(?<![\p{L}\p{M}])(?:под)?рубрик'
+    ignoreCase: true
+    level: hint
+    when: {source: product}
+    note: 'The ru team writes "категория" for product categories'
 
   # Typographic characters follow the source. TM: 1 and 3.
   - find: '(?<!\.)\.\.\.(?!\.)'
