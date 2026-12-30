@@ -10,7 +10,7 @@ const xml = Buffer.from('<?xml version="1.0" encoding="UTF-8"?>\n<tmx version="1
 function setup(gz: Buffer) {
   const manifest: Manifest = {
     schema: 1, generated: 'g',
-    tm: [{ locale: 'tr_TR', slug: 'tr', url: releaseUrl(TAG, 'tr_TR.tmx.gz'), bytes: gz.length, bytesUncompressed: xml.length, sha512: sha512(gz), units: 1, built: 'b', projects: [] }],
+    tm: [{ locale: 'tr_TR', slug: 'tr', url: releaseUrl(TAG, 'tr_TR.tmx.gz'), bytes: gz.length, bytesUncompressed: xml.length, sha512: sha512(gz), units: 1, built: 'b', builds: ['b'], projects: [] }],
     rules: [{ locale: 'el', slug: 'el', url: releaseUrl('data-20261001-030000', 'el.rules.yaml'), sha512: 'old', schema: 1, minPolyglots: '1.0.0', status: 'draft', maintainers: [] }],
   }
   const state: State = { schema: 1, locales: {} }
@@ -33,6 +33,14 @@ describe('selfCheck', () => {
     const p = selfCheck(assets, manifest, state, TAG)
     expect(p).toHaveLength(1)
     expect(p[0]).toMatch(/^tr_TR: TMX: /)
+  })
+
+  it('reports a build list that is unsorted or lacks the current build', () => {
+    for (const builds of [undefined, [], ['a'], ['b', 'a'], ['b', 'b']]) {
+      const { state, assets, manifest } = setup(gzipSync(xml))
+      Object.assign(manifest.tm[0]!, { builds })
+      expect(selfCheck(assets, manifest, state, TAG)[0]).toMatch(/^tr_TR: builds /)
+    }
   })
 
   it('reports index.json and state.json that do not match the objects', () => {

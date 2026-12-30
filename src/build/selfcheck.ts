@@ -25,6 +25,10 @@ export function selfCheck(assets: Map<string, Buffer>, manifest: Manifest, state
       problems.push(`${what}: ${message(err)}`)
     }
   }
+  for (const e of manifest.tm) {
+    const b = e.builds ?? []
+    if (!b.includes(e.built) || b.some((d, i) => i > 0 && !(b[i - 1]! < d))) problems.push(`${e.locale}: builds is not sorted and unique, or lacks ${e.built}`)
+  }
   for (const e of manifest.tm.filter((x) => own(x.url))) {
     guard(`${e.locale}: TMX`, () => {
       const gz = asset(e.url)

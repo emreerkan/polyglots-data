@@ -340,6 +340,30 @@ describe('publish rules', () => {
     expect(partial.publish).toBe(false)
   })
 
+  it('adds a build date only with a new TMX, and keeps the list otherwise', async () => {
+    const seed = '2026-10-01T03:00:00.000Z'
+    const tmBuilds = new Map([['tr_TR', [seed]]])
+    const r1 = await runBuild(input({ repo: repo([]), tmBuilds }), client(files()))
+    expect(r1.manifest.tm[0]!.builds).toEqual([seed, now.toISOString()])
+    const same = await runBuild(input({ repo: repo([]), tmBuilds, previous: previousFrom(r1), now: later }), client(files()))
+    expect(same.manifest.tm).toEqual(r1.manifest.tm)
+    expect(same.publish).toBe(false)
+    const changed = { ...files(), [apiUrl('wp/dev')]: api(3, '2026-10-22 00:00:00'), [exportUrl('wp/dev', TR)]: po([['A', 'B'], ['C', 'D'], ['E', 'F']]) }
+    const r2 = await runBuild(input({ repo: repo([]), previous: previousFrom(r1), now: later }), client(changed))
+    expect(r2.manifest.tm[0]!.builds).toEqual([seed, now.toISOString(), later.toISOString()])
+  })
+
+  it('publishes the list for a locale that is not rebuilt, with its TM unchanged', async () => {
+    const r1 = await runBuild(input({ repo: repo([]) }), client(files()))
+    const { builds: _builds, ...old } = r1.manifest.tm[0]!
+    const previous = { ...previousFrom(r1), index: { ...r1.manifest, tm: [old] } }
+    const r2 = await runBuild(input({ repo: repo([]), previous, rebuild: [], now: later, tag: 'data-20261023-030000' }), client({}))
+    expect(r2.manifest.tm).toEqual(r1.manifest.tm)
+    expect(r2.publish).toBe(true)
+    expect(r2.assets.has('tr_TR.tmx.gz')).toBe(false)
+    expect(selfCheck(r2.assets, r2.manifest, r2.state, 'data-20261023-030000')).toEqual([])
+  })
+
   it('ignores the tool version in the TMX', async () => {
     const r1 = await runBuild(input({ repo: repo([]), toolVersion: 'aaa' }), client(files()))
     const r2 = await runBuild(input({ repo: repo([]), toolVersion: 'bbb', previous: previousFrom(r1), now: later }), client(files()))

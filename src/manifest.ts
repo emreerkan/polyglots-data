@@ -9,7 +9,10 @@ export function releaseUrl(tag: string, file: string): string {
 export interface ManifestProject { path: string; units: number; stale?: string; kind?: 'long-text' }
 export interface TmEntry {
   locale: string; slug: string; url: string; bytes: number; bytesUncompressed: number
-  sha512: string; units: number; built: string; projects: ManifestProject[]
+  sha512: string; units: number; built: string
+  /** Every `built` this locale's TM was ever published with, the current one included, oldest first. Manifests before 2026-12-30 lack it. */
+  builds?: string[]
+  projects: ManifestProject[]
 }
 export interface RulesEntry {
   locale: string; slug: string; url: string; sha512: string; schema: number

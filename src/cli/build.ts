@@ -6,6 +6,7 @@ import { loadPrevious } from '../build/previous.js'
 import { renderReport } from '../build/report.js'
 import { runBuild } from '../build/run.js'
 import { selfCheck } from '../build/selfcheck.js'
+import { loadTmBuilds } from '../build/tm-builds.js'
 import { readmeWarnings } from '../check/readme.js'
 import { loadRepo } from '../config/load.js'
 import { loadWpLocales } from '../locales.js'
@@ -70,7 +71,7 @@ const github = createClient({ host: 'github.com', delayMs: 0, timeoutMs: 120_000
 const previous = await loadPrevious(github, { firstRun: values['first-run'] ?? false, base: values['previous-base'] })
 const result = await runBuild({
   repo, wp, previous, rebuild, force: values.force ?? false, accept: new Set(accept),
-  tag: values.tag, toolVersion, minPolyglots, rules, now: new Date(), walkProjects: values.projects ?? false, glossaries,
+  tag: values.tag, toolVersion, minPolyglots, rules, now: new Date(), walkProjects: values.projects ?? false, glossaries, tmBuilds: loadTmBuilds(root),
 }, createClient())
 result.warnings.push(...readmeWarnings(readFileSync(join(root, 'README.md'), 'utf8'), repo.locales.values()))
 

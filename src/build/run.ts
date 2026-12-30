@@ -20,6 +20,7 @@ import { decideProject, type Fresh } from './decide.js'
 import { compareUnits, mergeUnits } from './merge.js'
 import type { Previous } from './previous.js'
 import { encodeUnitsFile, sha512, type State, type UnitsFile } from './state.js'
+import { withBuilds, type TmBuilds } from './tm-builds.js'
 
 export const MAX_UNCOMPRESSED = 157_286_400
 export const STALE_RED_DAYS = 28
@@ -31,6 +32,8 @@ export interface BuildInput {
   rules: Map<string, { bytes: Buffer; check: RulesCheckResult; older?: OlderRules[] }>; now: Date
   /** Walk translate.wordpress.org for projects.json; otherwise the previous entry is carried forward. */
   walkProjects?: boolean
+  /** The committed build dates of data/tm-builds.json. */
+  tmBuilds?: TmBuilds
   /** Compare each rules file with its locale's glossary: one request per locale. */
   glossaries?: boolean
 }
@@ -295,7 +298,7 @@ export async function runBuild(input: BuildInput, wporg: HttpClient): Promise<Bu
     const r = rebuild.has(l.code) && loc
       ? await buildLocale(c, l, loc)
       : { entry: previous.index?.tm.find((e) => e.locale === l.code), state: previous.state.locales[l.code] }
-    if (r.entry) tm.push(r.entry)
+    if (r.entry) tm.push(withBuilds(r.entry, previous.index?.tm.find((e) => e.locale === l.code), input.tmBuilds?.get(l.code)))
     if (r.state) state.locales[l.code] = r.state
   }
   const projects = await projectsEntry(c)

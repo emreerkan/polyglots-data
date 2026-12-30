@@ -11,6 +11,7 @@
       "sha512": "759fe4cb82f5a397b0be48e7d0efc67d204d2621d745e5076762aafe7f23289eac64309da36ade9d4e4608526b2006182ab41024894a0b3fed95dd517c65a350",
       "units": 1002,
       "built": "2026-10-16T03:00:00Z",
+      "builds": ["2026-10-16T03:00:00Z"],
       "projects": [
         {
           "path": "wp/dev/admin/network",
