@@ -49,14 +49,20 @@ jobs:
           package-manager-cache: false
       - run: npm ci
       - run: npm test
-      - name: Detect first run
+      - name: Find the previous release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           # Only a repository with no published release (drafts and pre-releases do not count) is a first run; a 404 on index.json otherwise is a damaged release.
           # The assignment makes a failed gh call fail the step (bash -e) instead of reading as "no release".
-          LATEST_TAG=$(gh release list --exclude-drafts --exclude-pre-releases --limit 1 --json tagName --jq '.[].tagName')
-          if [ -z "$LATEST_TAG" ]; then echo FIRST=--first-run >> "$GITHUB_ENV"; fi
+          RELEASES=$(gh release list --exclude-drafts --exclude-pre-releases --limit 100 --json tagName,isLatest)
+          if [ "$(jq length <<< "$RELEASES")" = "0" ]; then echo FIRST=--first-run >> "$GITHUB_ENV"; exit 0; fi
+          # Read the previous release by its tag: the releases/latest link can serve the one before it for a minute
+          # after a publish, and a queued build starts within seconds.
+          PREVIOUS=$(jq -r '.[] | select(.isLatest) | .tagName' <<< "$RELEASES")
+          if [[ ! "$PREVIOUS" =~ ^data-[0-9]{8}-[0-9]{6}$ ]]; then echo "No data release is marked as latest (got '$PREVIOUS')" >&2; exit 1; fi
+          echo "Previous release: $PREVIOUS"
+          echo "PREVIOUS_BASE=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$PREVIOUS/" >> "$GITHUB_ENV"
       - name: Build
         env:
           EVENT: ${{ github.event_name }}
@@ -67,7 +73,7 @@ jobs:
         run: |
           TAG="data-$(date -u +%Y%m%d-%H%M%S)"
           ARGS=(--tag "$TAG")
-          if [ -n "${FIRST:-}" ]; then ARGS+=("$FIRST"); fi
+          if [ -n "${FIRST:-}" ]; then ARGS+=("$FIRST"); else ARGS+=(--previous-base "$PREVIOUS_BASE"); fi
           if [ "$EVENT" = "push" ]; then ARGS+=(--changed-from "$BEFORE"); fi
           # The project list changes a few times a year: walk it on scheduled and manual runs only.
           if [ "$EVENT" = "schedule" ] || [ "$EVENT" = "workflow_dispatch" ]; then ARGS+=(--projects); fi
