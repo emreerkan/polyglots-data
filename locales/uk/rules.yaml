@@ -1,0 +1,76 @@
+# polyglots rules for uk (Ukrainian)
+#
+# Draft ruleset for Ukrainian WordPress translations.
+# Any change re-reviews files of this locale from scratch on their next run.
+# Check the file with: polyglots rules check --file locales/uk/rules.yaml
+
+schema: 4
+
+rules:
+  enable: [title-case, ampersand, number-format]
+  disable: []
+
+# PHP date and time formats: Ukrainian puts the day first and uses 24-hour time.
+dateTime:
+  clock: 24h
+  order: dmy
+  formats:
+    'F j, Y': 'j F Y р.'
+    'M j, Y': 'j M Y р.'
+    'M j': 'j M'
+    'n/j/Y': 'd.m.Y'
+    'm/d/Y': 'd.m.Y'
+    'g:i a': 'H:i'
+
+properNouns:
+  always:
+    - Україна
+    - Київ
+
+# Literal, case-insensitive, found anywhere in a translation.
+mistakes:
+  - wrong: будь-ласка
+    right: будь ласка
+    note: Written as two separate words without a hyphen in Ukrainian.
+  - wrong: нажаль
+    right: на жаль
+    note: Written as two separate words in Ukrainian.
+
+patterns:
+  # Always use initial "у-" for forms of "увійти" and "увімкнути", regardless of preceding sounds.
+  - find: '(?<![\p{L}\p{M}])[Вв]ві(?:йти|йдіть|мкнути|мкнено|мкнення)(?![\p{L}\p{M}])'
+    level: hint
+    note: Always write "увійти", "увійдіть", "увімкнути", "увімкнено", "увімкнення" with initial "у-", never "в-"
+
+  # No comma before "тощо".
+  - find: ',\s+тощо(?![\p{L}\p{M}])'
+    level: hint
+    note: Ukrainian puts no comma before "тощо"
+
+  # Use the typographic ellipsis character (…) instead of three full stops.
+  - find: '(?<!\.)\.\.\.(?!\.)'
+    level: hint
+    note: Use the ellipsis character (…) instead of three full stops
+
+  # One space between words, unless the source has two in the same place.
+  - find: '\S {2,}\S'
+    level: hint
+    note: One space between words, unless the source has two in the same place
+
+guidance: |
+  Address the user formally as "ви"/"ваш" (lowercase mid-sentence). Omit "ваш" and "цей" on isolated buttons and actions, but keep them in full sentences, notices, and destructive confirmations. Omit "Please" and "Sorry" in instructions and errors; keep "Дякуємо" in thank-you messages.
+  Verbs: buttons and CTAs use the infinitive (perfective for results or state changes, imperfective for ongoing tools); recurring settings and checkboxes use the imperfective infinitive; automatic component descriptions use 3rd-person present imperfective, dropping "Allows you to" and "Used to"; instructions use the plural imperative; completed statuses use impersonal "-но/-то" without "було"; future passive uses "буде + -но/-то".
+  Genitive singular: concrete UI objects and files take "-а/-я" (файла, блока, плагіна, віджета, екрана, сервера); resources, spaces, and processes take "-у/-ю" (сайту, допису, шаблону, списку, стилю, кешу).
+  Typography: use guillemets («...»), em-dash (—) with spaces, and ellipsis (…); mirror trailing punctuation. Put mid-sentence capitalized UI names in «...» with sentence case.
+  Plurals: fill all 3 forms (1/21, 2-4/22-24, 0/5-20) and keep %s/%d in msgstr[0] even when English uses "One". Never attach case endings to %s; use a classifier noun instead. Keep tags intact and translate visible attributes (title, alt, aria-label, placeholder). Transliterate slugs to lowercase Latin with hyphens.
+
+register:
+  audit: '- Use the formal, neutral register standard in WordPress {language}. Address the user as "ви" (lowercase mid-sentence). No slang, no over-familiar address.'
+  translate: '- Use the formal/neutral register that is standard in WordPress {language}, addressing the user as "ви" (lowercase mid-sentence).'
+
+formality: formal
+
+capitalization: |
+  - {language} does NOT use English Title Case. Only the first word and proper nouns are capitalized. "Зберегти Всі Зміни" is wrong; "Зберегти всі зміни" is right. Brand names (WordPress, WooCommerce) and acronyms keep their own casing.
+  - Unlike English, {language} does NOT capitalize days of the week, months, names of languages, or nationalities (write "січень", "понеділок", "українська", "англійська").
+  - Mid-sentence capitalized UI labels (buttons, tabs, menu items, sections) are enclosed in guillemets («...») with only the first word capitalized ("Перейдіть на сторінку «Налаштування теми»"). Clear title-case findings for proper nouns and such quoted UI labels.
