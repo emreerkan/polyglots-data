@@ -238,6 +238,19 @@ patterns:
     level: hint
     note: Turkish groups thousands with a full stop and writes decimals with a comma, as 1.000,5
 
+  # include and exclude need a different word by meaning, so they are not in the
+  # glossary since 2026-12-31. The old rows, katılsın and katılmasın, are still
+  # in approved strings. Only with include or exclude in the source: "katıl" is
+  # right for join. Published TM: 3 and 2.
+  - find: '(?<![\p{L}\p{M}])[Kk]atılsın(?![\p{L}\p{M}])'
+    level: hint
+    when: { source: includ }
+    note: '"Include" is not "katılsın"; by meaning write "dahil et" (put in a set), "içerir" (contains) or "ekle" (add)'
+  - find: '(?<![\p{L}\p{M}])[Kk]atılmasın(?![\p{L}\p{M}])'
+    level: hint
+    when: { source: exclud }
+    note: '"Exclude" is not "katılmasın"; write "hariç tut", or "hariç" for "excluding"'
+
   # §7. One space between words. Some of these copy a double space in the
   # source, which is why this asks rather than fixes. TM: 304.
   - find: '\S {2,}\S'
@@ -253,6 +266,7 @@ guidance: |
   Apostrophe: inflectional suffixes on proper nouns, abbreviations and numbers (WordPress'te, URL'yi, 2024'te). None on derivational suffixes, plurals, institution names or common nouns (Türkçe, Türk Dil Kurumundan, sitede).
   Written separately: the conjunctions da/de and ki, and the question particle mi with its endings (Verecek misin?). The locative -da/-de is joined. Fixed forms join: belki, çünkü, sanki, mademki.
   Circumflex only where it changes meaning or softens g, k, l: hâlâ, kâğıt, millî, resmî.
+  "Include" by meaning: dahil et (put in a set), içerir (contains), ekle (add); included/including: dahil. "Exclude": hariç tut; excluding: hariç.
   Numbers: digits for time, money, measures; no space after %; 15. or 15'inci, never both.
   Keep the source's final punctuation. Buttons are imperative without a full stop; confirmations are questions with a separate mi; info messages are full sentences.
   Address the user as siz, but do not add a subject the source does not need.
