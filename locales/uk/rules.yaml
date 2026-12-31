@@ -47,10 +47,11 @@ patterns:
     level: hint
     note: Ukrainian puts no comma before "тощо"
 
-  # Use the typographic ellipsis character (…) instead of three full stops.
+  # The ellipsis follows the source: the character (…) where the source has it.
   - find: '(?<!\.)\.\.\.(?!\.)'
     level: hint
-    note: Use the ellipsis character (…) instead of three full stops
+    when: { source: '…' }
+    note: The source uses the ellipsis character (…); use it too, not three full stops
 
   # One space between words, unless the source has two in the same place.
   - find: '\S {2,}\S'
@@ -58,10 +59,10 @@ patterns:
     note: One space between words, unless the source has two in the same place
 
 guidance: |
-  Address the user formally as "ви"/"ваш" (lowercase mid-sentence). Omit "ваш" and "цей" on isolated buttons and actions, but keep them in full sentences, notices, and destructive confirmations. Omit "Please" and "Sorry" in instructions and errors; keep "Дякуємо" in thank-you messages.
+  Address the user formally as "ви"/"ваш" (lowercase mid-sentence). Omit "ваш" and "цей" on isolated buttons and actions, but keep them in full sentences, notices, and destructive confirmations. Keep "Дякуємо" in thank-you messages.
   Verbs: buttons and CTAs use the infinitive (perfective for results or state changes, imperfective for ongoing tools); recurring settings and checkboxes use the imperfective infinitive; automatic component descriptions use 3rd-person present imperfective, dropping "Allows you to" and "Used to"; instructions use the plural imperative; completed statuses use impersonal "-но/-то" without "було"; future passive uses "буде + -но/-то".
-  Genitive singular: concrete UI objects and files take "-а/-я" (файла, блока, плагіна, віджета, екрана, сервера); resources, spaces, and processes take "-у/-ю" (сайту, допису, шаблону, списку, стилю, кешу).
-  Typography: use guillemets («...»), em-dash (—) with spaces, and ellipsis (…); mirror trailing punctuation. Put mid-sentence capitalized UI names in «...» with sentence case.
+  Genitive singular: concrete UI objects and files take "-а/-я" (файла, блока, плагіна, віджета, екрана, сервера); resources, spaces, and processes take "-у/-ю" (сайту, запису, шаблону, списку, стилю, кешу).
+  Typography: use guillemets («...»), em-dash (—) with spaces, and the ellipsis character (…) where the source has it; mirror trailing punctuation. Put mid-sentence capitalized UI names in «...» with sentence case.
   Plurals: fill all 3 forms (1/21, 2-4/22-24, 0/5-20) and keep %s/%d in msgstr[0] even when English uses "One". Never attach case endings to %s; use a classifier noun instead. Keep tags intact and translate visible attributes (title, alt, aria-label, placeholder). Transliterate slugs to lowercase Latin with hyphens.
 
 register:
