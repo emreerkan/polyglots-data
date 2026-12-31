@@ -63,6 +63,7 @@ locale still get updates. Each release holds:
 | hu_HU | – | draft |
 | ja | – | draft |
 | ko_KR | – | draft |
+| uk | – | draft |
 | vi | – | draft |
 | zh_CN | – | draft |
 | zh_TW | – | draft |
